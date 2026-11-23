@@ -1,0 +1,1305 @@
+{
+ "module": [
+  "task_3.model_t1",
+  "task_3.model_t2"
+ ],
+ "version": "t2ens",
+ "pool": "log",
+ "t_max": 2400.0,
+ "zclip": 6.0,
+ "members": [
+  {
+   "proj": 48,
+   "hidden": 96,
+   "n_extra": 8,
+   "cnn": {
+    "width": 32,
+    "width2": 64,
+    "emb": 32,
+    "k": 7,
+    "dropout": 0.1
+   },
+   "rel": {
+    "kinds": [
+     "med"
+    ]
+   },
+   "tfe": {
+    "kind": "cwt",
+    "emb": 32,
+    "width": 64,
+    "dropout": 0.1
+   }
+  },
+  {
+   "proj": 48,
+   "hidden": 96,
+   "n_extra": 8,
+   "cnn": {
+    "width": 32,
+    "width2": 64,
+    "emb": 32,
+    "k": 7,
+    "dropout": 0.1
+   },
+   "rel": {
+    "kinds": [
+     "med"
+    ]
+   },
+   "tfe": {
+    "kind": "cwt",
+    "emb": 32,
+    "width": 64,
+    "dropout": 0.1
+   }
+  },
+  {
+   "proj": 48,
+   "hidden": 96,
+   "n_extra": 8,
+   "cnn": {
+    "width": 32,
+    "width2": 64,
+    "emb": 32,
+    "k": 7,
+    "dropout": 0.1
+   },
+   "rel": {
+    "kinds": [
+     "med"
+    ]
+   },
+   "tfe": {
+    "kind": "cwt",
+    "emb": 32,
+    "width": 64,
+    "dropout": 0.1
+   }
+  },
+  {
+   "proj": 48,
+   "hidden": 96,
+   "n_extra": 8,
+   "cnn": {
+    "width": 32,
+    "width2": 64,
+    "emb": 32,
+    "k": 7,
+    "dropout": 0.1
+   },
+   "rel": {
+    "kinds": [
+     "med"
+    ]
+   },
+   "tfe": {
+    "kind": "cwt",
+    "emb": 32,
+    "width": 64,
+    "dropout": 0.1
+   }
+  },
+  {
+   "proj": 48,
+   "hidden": 96,
+   "n_extra": 8,
+   "cnn": {
+    "width": 32,
+    "width2": 64,
+    "emb": 32,
+    "k": 7,
+    "dropout": 0.1
+   },
+   "rel": {
+    "kinds": [
+     "med"
+    ]
+   },
+   "tfe": {
+    "kind": "cwt",
+    "emb": 32,
+    "width": 64,
+    "dropout": 0.1
+   }
+  },
+  {
+   "proj": 48,
+   "hidden": 96,
+   "n_extra": 8,
+   "cnn": {
+    "width": 32,
+    "width2": 64,
+    "emb": 32,
+    "k": 7,
+    "dropout": 0.1
+   },
+   "rel": {
+    "kinds": [
+     "med"
+    ]
+   },
+   "tfe": {
+    "kind": "cwt",
+    "emb": 32,
+    "width": 64,
+    "dropout": 0.1
+   }
+  },
+  {
+   "proj": 48,
+   "hidden": 96,
+   "n_extra": 8,
+   "cnn": {
+    "width": 32,
+    "width2": 64,
+    "emb": 32,
+    "k": 7,
+    "dropout": 0.1
+   },
+   "rel": {
+    "kinds": [
+     "med"
+    ]
+   },
+   "ctx": {
+    "n_win": 6,
+    "width": 32,
+    "width2": 64,
+    "emb": 32,
+    "k": 7,
+    "stride": 8,
+    "dils": [
+     1,
+     2,
+     4,
+     8
+    ],
+    "dropout": 0.1
+   },
+   "tfe": {
+    "kind": "cwt",
+    "emb": 32,
+    "width": 64,
+    "dropout": 0.1
+   }
+  },
+  {
+   "proj": 48,
+   "hidden": 96,
+   "n_extra": 8,
+   "cnn": {
+    "width": 32,
+    "width2": 64,
+    "emb": 32,
+    "k": 7,
+    "dropout": 0.1
+   },
+   "rel": {
+    "kinds": [
+     "med"
+    ]
+   },
+   "ctx": {
+    "n_win": 6,
+    "width": 32,
+    "width2": 64,
+    "emb": 32,
+    "k": 7,
+    "stride": 8,
+    "dils": [
+     1,
+     2,
+     4,
+     8
+    ],
+    "dropout": 0.1
+   },
+   "tfe": {
+    "kind": "cwt",
+    "emb": 32,
+    "width": 64,
+    "dropout": 0.1
+   }
+  },
+  {
+   "proj": 48,
+   "hidden": 96,
+   "n_extra": 8,
+   "cnn": {
+    "width": 32,
+    "width2": 64,
+    "emb": 32,
+    "k": 7,
+    "dropout": 0.1
+   },
+   "rel": {
+    "kinds": [
+     "med"
+    ]
+   },
+   "ctx": {
+    "n_win": 6,
+    "width": 32,
+    "width2": 64,
+    "emb": 32,
+    "k": 7,
+    "stride": 8,
+    "dils": [
+     1,
+     2,
+     4,
+     8
+    ],
+    "dropout": 0.1
+   },
+   "tfe": {
+    "kind": "cwt",
+    "emb": 32,
+    "width": 64,
+    "dropout": 0.1
+   }
+  },
+  {
+   "proj": 48,
+   "hidden": 96,
+   "n_extra": 8,
+   "cnn": {
+    "width": 32,
+    "width2": 64,
+    "emb": 32,
+    "k": 7,
+    "dropout": 0.1
+   },
+   "rel": {
+    "kinds": [
+     "med"
+    ]
+   },
+   "ctx": {
+    "n_win": 6,
+    "width": 32,
+    "width2": 64,
+    "emb": 32,
+    "k": 7,
+    "stride": 8,
+    "dils": [
+     1,
+     2,
+     4,
+     8
+    ],
+    "dropout": 0.1
+   },
+   "tfe": {
+    "kind": "cwt",
+    "emb": 32,
+    "width": 64,
+    "dropout": 0.1
+   }
+  },
+  {
+   "proj": 48,
+   "hidden": 96,
+   "n_extra": 8,
+   "cnn": {
+    "width": 32,
+    "width2": 64,
+    "emb": 32,
+    "k": 7,
+    "dropout": 0.1
+   },
+   "rel": {
+    "kinds": [
+     "med"
+    ]
+   },
+   "ctx": {
+    "n_win": 6,
+    "width": 32,
+    "width2": 64,
+    "emb": 32,
+    "k": 7,
+    "stride": 8,
+    "dils": [
+     1,
+     2,
+     4,
+     8
+    ],
+    "dropout": 0.1
+   },
+   "tfe": {
+    "kind": "cwt",
+    "emb": 32,
+    "width": 64,
+    "dropout": 0.1
+   }
+  },
+  {
+   "proj": 48,
+   "hidden": 96,
+   "n_extra": 8,
+   "cnn": {
+    "width": 32,
+    "width2": 64,
+    "emb": 32,
+    "k": 7,
+    "dropout": 0.1
+   },
+   "rel": {
+    "kinds": [
+     "med"
+    ]
+   },
+   "ctx": {
+    "n_win": 6,
+    "width": 32,
+    "width2": 64,
+    "emb": 32,
+    "k": 7,
+    "stride": 8,
+    "dils": [
+     1,
+     2,
+     4,
+     8
+    ],
+    "dropout": 0.1
+   },
+   "tfe": {
+    "kind": "cwt",
+    "emb": 32,
+    "width": 64,
+    "dropout": 0.1
+   }
+  },
+  {
+   "proj": 48,
+   "hidden": 96,
+   "n_extra": 8,
+   "cnn": {
+    "width": 32,
+    "width2": 64,
+    "emb": 32,
+    "k": 7,
+    "dropout": 0.1
+   },
+   "rel": {
+    "kinds": [
+     "med"
+    ]
+   },
+   "seq": {
+    "kind": "tf",
+    "d": 64,
+    "layers": 2,
+    "heads": 4,
+    "ff": 128,
+    "slopes": [
+     0.5,
+     0.125,
+     0.03125,
+     0.0
+    ],
+    "drop": 0.1
+   },
+   "ctx": {
+    "n_win": 6,
+    "width": 32,
+    "width2": 64,
+    "emb": 32,
+    "k": 7,
+    "stride": 8,
+    "dils": [
+     1,
+     2,
+     4,
+     8
+    ],
+    "dropout": 0.1
+   },
+   "tfe": {
+    "kind": "cwt",
+    "emb": 32,
+    "width": 64,
+    "dropout": 0.1
+   }
+  },
+  {
+   "proj": 48,
+   "hidden": 96,
+   "n_extra": 8,
+   "cnn": {
+    "width": 32,
+    "width2": 64,
+    "emb": 32,
+    "k": 7,
+    "dropout": 0.1
+   },
+   "rel": {
+    "kinds": [
+     "med"
+    ]
+   },
+   "seq": {
+    "kind": "tf",
+    "d": 64,
+    "layers": 2,
+    "heads": 4,
+    "ff": 128,
+    "slopes": [
+     0.5,
+     0.125,
+     0.03125,
+     0.0
+    ],
+    "drop": 0.1
+   },
+   "ctx": {
+    "n_win": 6,
+    "width": 32,
+    "width2": 64,
+    "emb": 32,
+    "k": 7,
+    "stride": 8,
+    "dils": [
+     1,
+     2,
+     4,
+     8
+    ],
+    "dropout": 0.1
+   },
+   "tfe": {
+    "kind": "cwt",
+    "emb": 32,
+    "width": 64,
+    "dropout": 0.1
+   }
+  },
+  {
+   "proj": 48,
+   "hidden": 96,
+   "n_extra": 8,
+   "cnn": {
+    "width": 32,
+    "width2": 64,
+    "emb": 32,
+    "k": 7,
+    "dropout": 0.1
+   },
+   "rel": {
+    "kinds": [
+     "med"
+    ]
+   },
+   "seq": {
+    "kind": "tf",
+    "d": 64,
+    "layers": 2,
+    "heads": 4,
+    "ff": 128,
+    "slopes": [
+     0.5,
+     0.125,
+     0.03125,
+     0.0
+    ],
+    "drop": 0.1
+   },
+   "ctx": {
+    "n_win": 6,
+    "width": 32,
+    "width2": 64,
+    "emb": 32,
+    "k": 7,
+    "stride": 8,
+    "dils": [
+     1,
+     2,
+     4,
+     8
+    ],
+    "dropout": 0.1
+   },
+   "tfe": {
+    "kind": "cwt",
+    "emb": 32,
+    "width": 64,
+    "dropout": 0.1
+   }
+  },
+  {
+   "proj": 48,
+   "hidden": 96,
+   "n_extra": 8,
+   "cnn": {
+    "width": 32,
+    "width2": 64,
+    "emb": 32,
+    "k": 7,
+    "dropout": 0.1
+   },
+   "rel": {
+    "kinds": [
+     "med"
+    ]
+   },
+   "seq": {
+    "kind": "tf",
+    "d": 64,
+    "layers": 2,
+    "heads": 4,
+    "ff": 128,
+    "slopes": [
+     0.5,
+     0.125,
+     0.03125,
+     0.0
+    ],
+    "drop": 0.1
+   },
+   "ctx": {
+    "n_win": 6,
+    "width": 32,
+    "width2": 64,
+    "emb": 32,
+    "k": 7,
+    "stride": 8,
+    "dils": [
+     1,
+     2,
+     4,
+     8
+    ],
+    "dropout": 0.1
+   },
+   "tfe": {
+    "kind": "cwt",
+    "emb": 32,
+    "width": 64,
+    "dropout": 0.1
+   }
+  },
+  {
+   "proj": 48,
+   "hidden": 96,
+   "n_extra": 8,
+   "cnn": {
+    "width": 32,
+    "width2": 64,
+    "emb": 32,
+    "k": 7,
+    "dropout": 0.1
+   },
+   "rel": {
+    "kinds": [
+     "med"
+    ]
+   },
+   "seq": {
+    "kind": "tf",
+    "d": 64,
+    "layers": 2,
+    "heads": 4,
+    "ff": 128,
+    "slopes": [
+     0.5,
+     0.125,
+     0.03125,
+     0.0
+    ],
+    "drop": 0.1
+   },
+   "ctx": {
+    "n_win": 6,
+    "width": 32,
+    "width2": 64,
+    "emb": 32,
+    "k": 7,
+    "stride": 8,
+    "dils": [
+     1,
+     2,
+     4,
+     8
+    ],
+    "dropout": 0.1
+   },
+   "tfe": {
+    "kind": "cwt",
+    "emb": 32,
+    "width": 64,
+    "dropout": 0.1
+   }
+  },
+  {
+   "proj": 48,
+   "hidden": 96,
+   "n_extra": 8,
+   "cnn": {
+    "width": 32,
+    "width2": 64,
+    "emb": 32,
+    "k": 7,
+    "dropout": 0.1
+   },
+   "rel": {
+    "kinds": [
+     "med"
+    ]
+   },
+   "seq": {
+    "kind": "tf",
+    "d": 64,
+    "layers": 2,
+    "heads": 4,
+    "ff": 128,
+    "slopes": [
+     0.5,
+     0.125,
+     0.03125,
+     0.0
+    ],
+    "drop": 0.1
+   },
+   "ctx": {
+    "n_win": 6,
+    "width": 32,
+    "width2": 64,
+    "emb": 32,
+    "k": 7,
+    "stride": 8,
+    "dils": [
+     1,
+     2,
+     4,
+     8
+    ],
+    "dropout": 0.1
+   },
+   "tfe": {
+    "kind": "cwt",
+    "emb": 32,
+    "width": 64,
+    "dropout": 0.1
+   }
+  },
+  {
+   "proj": 48,
+   "hidden": 96,
+   "n_extra": 8,
+   "cnn": {
+    "width": 32,
+    "width2": 64,
+    "emb": 32,
+    "k": 7,
+    "dropout": 0.1
+   },
+   "rel": {
+    "kinds": [
+     "med"
+    ]
+   },
+   "phys": {
+    "groups": [
+     "emg"
+    ]
+   },
+   "rel2": {
+    "feats": [
+     "emg_hi_TP9",
+     "emg_hi_TP10",
+     "TP9_log_gamma",
+     "TP10_log_gamma"
+    ],
+    "kinds": [
+     "ema"
+    ],
+    "h_ema": 12.0
+   },
+   "seq": {
+    "kind": "tf",
+    "d": 64,
+    "layers": 2,
+    "heads": 4,
+    "ff": 128,
+    "slopes": [
+     0.5,
+     0.125,
+     0.03125,
+     0.0
+    ],
+    "drop": 0.1
+   },
+   "ctx": {
+    "n_win": 6,
+    "width": 32,
+    "width2": 64,
+    "emb": 32,
+    "k": 7,
+    "stride": 8,
+    "dils": [
+     1,
+     2,
+     4,
+     8
+    ],
+    "dropout": 0.1
+   },
+   "tfe": {
+    "kind": "cwt",
+    "emb": 32,
+    "width": 64,
+    "dropout": 0.1
+   }
+  },
+  {
+   "proj": 48,
+   "hidden": 96,
+   "n_extra": 8,
+   "cnn": {
+    "width": 32,
+    "width2": 64,
+    "emb": 32,
+    "k": 7,
+    "dropout": 0.1
+   },
+   "rel": {
+    "kinds": [
+     "med"
+    ]
+   },
+   "phys": {
+    "groups": [
+     "emg"
+    ]
+   },
+   "rel2": {
+    "feats": [
+     "emg_hi_TP9",
+     "emg_hi_TP10",
+     "TP9_log_gamma",
+     "TP10_log_gamma"
+    ],
+    "kinds": [
+     "ema"
+    ],
+    "h_ema": 12.0
+   },
+   "seq": {
+    "kind": "tf",
+    "d": 64,
+    "layers": 2,
+    "heads": 4,
+    "ff": 128,
+    "slopes": [
+     0.5,
+     0.125,
+     0.03125,
+     0.0
+    ],
+    "drop": 0.1
+   },
+   "ctx": {
+    "n_win": 6,
+    "width": 32,
+    "width2": 64,
+    "emb": 32,
+    "k": 7,
+    "stride": 8,
+    "dils": [
+     1,
+     2,
+     4,
+     8
+    ],
+    "dropout": 0.1
+   },
+   "tfe": {
+    "kind": "cwt",
+    "emb": 32,
+    "width": 64,
+    "dropout": 0.1
+   }
+  },
+  {
+   "proj": 48,
+   "hidden": 96,
+   "n_extra": 8,
+   "cnn": {
+    "width": 32,
+    "width2": 64,
+    "emb": 32,
+    "k": 7,
+    "dropout": 0.1
+   },
+   "rel": {
+    "kinds": [
+     "med"
+    ]
+   },
+   "phys": {
+    "groups": [
+     "emg"
+    ]
+   },
+   "rel2": {
+    "feats": [
+     "emg_hi_TP9",
+     "emg_hi_TP10",
+     "TP9_log_gamma",
+     "TP10_log_gamma"
+    ],
+    "kinds": [
+     "ema"
+    ],
+    "h_ema": 12.0
+   },
+   "seq": {
+    "kind": "tf",
+    "d": 64,
+    "layers": 2,
+    "heads": 4,
+    "ff": 128,
+    "slopes": [
+     0.5,
+     0.125,
+     0.03125,
+     0.0
+    ],
+    "drop": 0.1
+   },
+   "ctx": {
+    "n_win": 6,
+    "width": 32,
+    "width2": 64,
+    "emb": 32,
+    "k": 7,
+    "stride": 8,
+    "dils": [
+     1,
+     2,
+     4,
+     8
+    ],
+    "dropout": 0.1
+   },
+   "tfe": {
+    "kind": "cwt",
+    "emb": 32,
+    "width": 64,
+    "dropout": 0.1
+   }
+  },
+  {
+   "proj": 48,
+   "hidden": 96,
+   "n_extra": 8,
+   "cnn": {
+    "width": 32,
+    "width2": 64,
+    "emb": 32,
+    "k": 7,
+    "dropout": 0.1
+   },
+   "rel": {
+    "kinds": [
+     "med"
+    ]
+   },
+   "phys": {
+    "groups": [
+     "emg"
+    ]
+   },
+   "rel2": {
+    "feats": [
+     "emg_hi_TP9",
+     "emg_hi_TP10",
+     "TP9_log_gamma",
+     "TP10_log_gamma"
+    ],
+    "kinds": [
+     "ema"
+    ],
+    "h_ema": 12.0
+   },
+   "seq": {
+    "kind": "tf",
+    "d": 64,
+    "layers": 2,
+    "heads": 4,
+    "ff": 128,
+    "slopes": [
+     0.5,
+     0.125,
+     0.03125,
+     0.0
+    ],
+    "drop": 0.1
+   },
+   "ctx": {
+    "n_win": 6,
+    "width": 32,
+    "width2": 64,
+    "emb": 32,
+    "k": 7,
+    "stride": 8,
+    "dils": [
+     1,
+     2,
+     4,
+     8
+    ],
+    "dropout": 0.1
+   },
+   "tfe": {
+    "kind": "cwt",
+    "emb": 32,
+    "width": 64,
+    "dropout": 0.1
+   }
+  },
+  {
+   "proj": 48,
+   "hidden": 96,
+   "n_extra": 8,
+   "cnn": {
+    "width": 32,
+    "width2": 64,
+    "emb": 32,
+    "k": 7,
+    "dropout": 0.1
+   },
+   "rel": {
+    "kinds": [
+     "med"
+    ]
+   },
+   "phys": {
+    "groups": [
+     "emg"
+    ]
+   },
+   "rel2": {
+    "feats": [
+     "emg_hi_TP9",
+     "emg_hi_TP10",
+     "TP9_log_gamma",
+     "TP10_log_gamma"
+    ],
+    "kinds": [
+     "ema"
+    ],
+    "h_ema": 12.0
+   },
+   "seq": {
+    "kind": "tf",
+    "d": 64,
+    "layers": 2,
+    "heads": 4,
+    "ff": 128,
+    "slopes": [
+     0.5,
+     0.125,
+     0.03125,
+     0.0
+    ],
+    "drop": 0.1
+   },
+   "ctx": {
+    "n_win": 6,
+    "width": 32,
+    "width2": 64,
+    "emb": 32,
+    "k": 7,
+    "stride": 8,
+    "dils": [
+     1,
+     2,
+     4,
+     8
+    ],
+    "dropout": 0.1
+   },
+   "tfe": {
+    "kind": "cwt",
+    "emb": 32,
+    "width": 64,
+    "dropout": 0.1
+   }
+  },
+  {
+   "proj": 48,
+   "hidden": 96,
+   "n_extra": 8,
+   "cnn": {
+    "width": 32,
+    "width2": 64,
+    "emb": 32,
+    "k": 7,
+    "dropout": 0.1
+   },
+   "rel": {
+    "kinds": [
+     "med"
+    ]
+   },
+   "phys": {
+    "groups": [
+     "emg"
+    ]
+   },
+   "rel2": {
+    "feats": [
+     "emg_hi_TP9",
+     "emg_hi_TP10",
+     "TP9_log_gamma",
+     "TP10_log_gamma"
+    ],
+    "kinds": [
+     "ema"
+    ],
+    "h_ema": 12.0
+   },
+   "seq": {
+    "kind": "tf",
+    "d": 64,
+    "layers": 2,
+    "heads": 4,
+    "ff": 128,
+    "slopes": [
+     0.5,
+     0.125,
+     0.03125,
+     0.0
+    ],
+    "drop": 0.1
+   },
+   "ctx": {
+    "n_win": 6,
+    "width": 32,
+    "width2": 64,
+    "emb": 32,
+    "k": 7,
+    "stride": 8,
+    "dils": [
+     1,
+     2,
+     4,
+     8
+    ],
+    "dropout": 0.1
+   },
+   "tfe": {
+    "kind": "cwt",
+    "emb": 32,
+    "width": 64,
+    "dropout": 0.1
+   }
+  }
+ ],
+ "provenance": {
+  "git_sha": "64fb002a0629e7f44efa348e5508abe13734e577",
+  "command": "uv run python -m task_3.ensemble_t2 --runs runs/U6/t2_post_aux_cwt_np_trim_0_5_s12 runs/U6/t2_post_aux_cwt_np_trim_0_5_s13 runs/U6/t2_post_aux_cwt_np_trim_0_5_s14 runs/U6/t2_post_aux_cwt_np_trim_0_5_s15 runs/U6/t2_post_aux_cwt_np_trim_0_5_s16 runs/U6/t2_post_aux_cwt_np_trim_0_5_s17 runs/U18/t2_post_aux_ctx30_cwt_np_trim_0_5_s12 runs/U18/t2_post_aux_ctx30_cwt_np_trim_0_5_s13 runs/U18/t2_post_aux_ctx30_cwt_np_trim_0_5_s14 runs/U18/t2_post_aux_ctx30_cwt_np_trim_0_5_s15 runs/U18/t2_post_aux_ctx30_cwt_np_trim_0_5_s16 runs/U18/t2_post_aux_ctx30_cwt_np_trim_0_5_s17 runs/U18/t2_tf_post_aux_ctx30_cwt_np_trim_0_5_s12 runs/U18/t2_tf_post_aux_ctx30_cwt_np_trim_0_5_s13 runs/U18/t2_tf_post_aux_ctx30_cwt_np_trim_0_5_s14 runs/U18/t2_tf_post_aux_ctx30_cwt_np_trim_0_5_s15 runs/U18/t2_tf_post_aux_ctx30_cwt_np_trim_0_5_s16 runs/U18/t2_tf_post_aux_ctx30_cwt_np_trim_0_5_s17 runs/U20/t2_tf_phys_emg_post_aux_ctx30_cwt_np_trim_0_5_s12 runs/U20/t2_tf_phys_emg_post_aux_ctx30_cwt_np_trim_0_5_s13 runs/U20/t2_tf_phys_emg_post_aux_ctx30_cwt_np_trim_0_5_s14 runs/U20/t2_tf_phys_emg_post_aux_ctx30_cwt_np_trim_0_5_s15 runs/U20/t2_tf_phys_emg_post_aux_ctx30_cwt_np_trim_0_5_s16 runs/U20/t2_tf_phys_emg_post_aux_ctx30_cwt_np_trim_0_5_s17 --pool log --mixed-prior --splits all --out runs/U11/t2_quartet_s121314151617_24_log",
+  "date": "2026-11-20T04:46:31",
+  "train": "all",
+  "members": [
+   {
+    "run": "runs/U6/t2_post_aux_cwt_np_trim_0_5_s12",
+    "git_sha": "d8d1e889973741588beed6fec068828c7fd04ff9",
+    "command": "python -m task_3.train_t2 --config configs/U6_t2_post_aux_cwt_np_trim_0_5.yaml --seed 12 --fold all --device cuda",
+    "seed": 12,
+    "gpu": "NVIDIA GeForce RTX 2080 SUPER",
+    "date": "2026-11-20T00:38:13"
+   },
+   {
+    "run": "runs/U6/t2_post_aux_cwt_np_trim_0_5_s13",
+    "git_sha": "d8d1e889973741588beed6fec068828c7fd04ff9",
+    "command": "python -m task_3.train_t2 --config configs/U6_t2_post_aux_cwt_np_trim_0_5.yaml --seed 13 --fold all --device cuda",
+    "seed": 13,
+    "gpu": "NVIDIA GeForce RTX 2080 SUPER",
+    "date": "2026-11-20T01:06:10"
+   },
+   {
+    "run": "runs/U6/t2_post_aux_cwt_np_trim_0_5_s14",
+    "git_sha": "7aaa39c6618125ccc7f80a628fc33b27640e6bed",
+    "command": "python -m task_3.train_t2 --config configs/U6_t2_post_aux_cwt_np_trim_0_5.yaml --seed 14 --fold all --device cuda",
+    "seed": 14,
+    "gpu": "NVIDIA GeForce RTX 2080 SUPER",
+    "date": "2026-11-20T01:52:52"
+   },
+   {
+    "run": "runs/U6/t2_post_aux_cwt_np_trim_0_5_s15",
+    "git_sha": "7aaa39c6618125ccc7f80a628fc33b27640e6bed",
+    "command": "python -m task_3.train_t2 --config configs/U6_t2_post_aux_cwt_np_trim_0_5.yaml --seed 15 --fold all --device cuda",
+    "seed": 15,
+    "gpu": "NVIDIA GeForce RTX 2080 SUPER",
+    "date": "2026-11-20T02:20:47"
+   },
+   {
+    "run": "runs/U6/t2_post_aux_cwt_np_trim_0_5_s16",
+    "git_sha": "7aaa39c6618125ccc7f80a628fc33b27640e6bed",
+    "command": "python -m task_3.train_t2 --config configs/U6_t2_post_aux_cwt_np_trim_0_5.yaml --seed 16 --fold all --device cuda",
+    "seed": 16,
+    "gpu": "NVIDIA GeForce RTX 2080 SUPER",
+    "date": "2026-11-20T02:48:44"
+   },
+   {
+    "run": "runs/U6/t2_post_aux_cwt_np_trim_0_5_s17",
+    "git_sha": "7aaa39c6618125ccc7f80a628fc33b27640e6bed",
+    "command": "python -m task_3.train_t2 --config configs/U6_t2_post_aux_cwt_np_trim_0_5.yaml --seed 17 --fold all --device cuda",
+    "seed": 17,
+    "gpu": "NVIDIA GeForce RTX 2080 SUPER",
+    "date": "2026-11-20T03:16:43"
+   },
+   {
+    "run": "runs/U18/t2_post_aux_ctx30_cwt_np_trim_0_5_s12",
+    "git_sha": "d8d1e889973741588beed6fec068828c7fd04ff9",
+    "command": "python -m task_3.train_t2 --config configs/U18_t2_post_aux_ctx30_cwt_np_trim_0_5.yaml --seed 12 --fold all --device cuda",
+    "seed": 12,
+    "gpu": "NVIDIA GeForce RTX 2080 SUPER",
+    "date": "2026-11-20T00:41:11"
+   },
+   {
+    "run": "runs/U18/t2_post_aux_ctx30_cwt_np_trim_0_5_s13",
+    "git_sha": "d8d1e889973741588beed6fec068828c7fd04ff9",
+    "command": "python -m task_3.train_t2 --config configs/U18_t2_post_aux_ctx30_cwt_np_trim_0_5.yaml --seed 13 --fold all --device cuda",
+    "seed": 13,
+    "gpu": "NVIDIA GeForce RTX 2080 SUPER",
+    "date": "2026-11-20T01:09:08"
+   },
+   {
+    "run": "runs/U18/t2_post_aux_ctx30_cwt_np_trim_0_5_s14",
+    "git_sha": "7aaa39c6618125ccc7f80a628fc33b27640e6bed",
+    "command": "python -m task_3.train_t2 --config configs/U18_t2_post_aux_ctx30_cwt_np_trim_0_5.yaml --seed 14 --fold all --device cuda",
+    "seed": 14,
+    "gpu": "NVIDIA GeForce RTX 2080 SUPER",
+    "date": "2026-11-20T01:55:50"
+   },
+   {
+    "run": "runs/U18/t2_post_aux_ctx30_cwt_np_trim_0_5_s15",
+    "git_sha": "7aaa39c6618125ccc7f80a628fc33b27640e6bed",
+    "command": "python -m task_3.train_t2 --config configs/U18_t2_post_aux_ctx30_cwt_np_trim_0_5.yaml --seed 15 --fold all --device cuda",
+    "seed": 15,
+    "gpu": "NVIDIA GeForce RTX 2080 SUPER",
+    "date": "2026-11-20T02:23:44"
+   },
+   {
+    "run": "runs/U18/t2_post_aux_ctx30_cwt_np_trim_0_5_s16",
+    "git_sha": "7aaa39c6618125ccc7f80a628fc33b27640e6bed",
+    "command": "python -m task_3.train_t2 --config configs/U18_t2_post_aux_ctx30_cwt_np_trim_0_5.yaml --seed 16 --fold all --device cuda",
+    "seed": 16,
+    "gpu": "NVIDIA GeForce RTX 2080 SUPER",
+    "date": "2026-11-20T02:51:42"
+   },
+   {
+    "run": "runs/U18/t2_post_aux_ctx30_cwt_np_trim_0_5_s17",
+    "git_sha": "7aaa39c6618125ccc7f80a628fc33b27640e6bed",
+    "command": "python -m task_3.train_t2 --config configs/U18_t2_post_aux_ctx30_cwt_np_trim_0_5.yaml --seed 17 --fold all --device cuda",
+    "seed": 17,
+    "gpu": "NVIDIA GeForce RTX 2080 SUPER",
+    "date": "2026-11-20T03:19:41"
+   },
+   {
+    "run": "runs/U18/t2_tf_post_aux_ctx30_cwt_np_trim_0_5_s12",
+    "git_sha": "d8d1e889973741588beed6fec068828c7fd04ff9",
+    "command": "python -m task_3.train_t2 --config configs/U18_t2_tf_post_aux_ctx30_cwt_np_trim_0_5.yaml --seed 12 --fold all --device cuda",
+    "seed": 12,
+    "gpu": "NVIDIA GeForce RTX 2080 SUPER",
+    "date": "2026-11-20T00:47:45"
+   },
+   {
+    "run": "runs/U18/t2_tf_post_aux_ctx30_cwt_np_trim_0_5_s13",
+    "git_sha": "d8d1e889973741588beed6fec068828c7fd04ff9",
+    "command": "python -m task_3.train_t2 --config configs/U18_t2_tf_post_aux_ctx30_cwt_np_trim_0_5.yaml --seed 13 --fold all --device cuda",
+    "seed": 13,
+    "gpu": "NVIDIA GeForce RTX 2080 SUPER",
+    "date": "2026-11-20T01:15:41"
+   },
+   {
+    "run": "runs/U18/t2_tf_post_aux_ctx30_cwt_np_trim_0_5_s14",
+    "git_sha": "7aaa39c6618125ccc7f80a628fc33b27640e6bed",
+    "command": "python -m task_3.train_t2 --config configs/U18_t2_tf_post_aux_ctx30_cwt_np_trim_0_5.yaml --seed 14 --fold all --device cuda",
+    "seed": 14,
+    "gpu": "NVIDIA GeForce RTX 2080 SUPER",
+    "date": "2026-11-20T02:02:24"
+   },
+   {
+    "run": "runs/U18/t2_tf_post_aux_ctx30_cwt_np_trim_0_5_s15",
+    "git_sha": "7aaa39c6618125ccc7f80a628fc33b27640e6bed",
+    "command": "python -m task_3.train_t2 --config configs/U18_t2_tf_post_aux_ctx30_cwt_np_trim_0_5.yaml --seed 15 --fold all --device cuda",
+    "seed": 15,
+    "gpu": "NVIDIA GeForce RTX 2080 SUPER",
+    "date": "2026-11-20T02:30:19"
+   },
+   {
+    "run": "runs/U18/t2_tf_post_aux_ctx30_cwt_np_trim_0_5_s16",
+    "git_sha": "7aaa39c6618125ccc7f80a628fc33b27640e6bed",
+    "command": "python -m task_3.train_t2 --config configs/U18_t2_tf_post_aux_ctx30_cwt_np_trim_0_5.yaml --seed 16 --fold all --device cuda",
+    "seed": 16,
+    "gpu": "NVIDIA GeForce RTX 2080 SUPER",
+    "date": "2026-11-20T02:58:16"
+   },
+   {
+    "run": "runs/U18/t2_tf_post_aux_ctx30_cwt_np_trim_0_5_s17",
+    "git_sha": "7aaa39c6618125ccc7f80a628fc33b27640e6bed",
+    "command": "python -m task_3.train_t2 --config configs/U18_t2_tf_post_aux_ctx30_cwt_np_trim_0_5.yaml --seed 17 --fold all --device cuda",
+    "seed": 17,
+    "gpu": "NVIDIA GeForce RTX 2080 SUPER",
+    "date": "2026-11-20T03:26:14"
+   },
+   {
+    "run": "runs/U20/t2_tf_phys_emg_post_aux_ctx30_cwt_np_trim_0_5_s12",
+    "git_sha": "d8d1e889973741588beed6fec068828c7fd04ff9",
+    "command": "python -m task_3.train_t2 --config configs/U20_t2_tf_phys_emg_post_aux_ctx30_cwt_np_trim_0_5.yaml --seed 12 --fold all --device cuda",
+    "seed": 12,
+    "gpu": "NVIDIA GeForce RTX 2080 SUPER",
+    "date": "2026-11-20T00:57:24"
+   },
+   {
+    "run": "runs/U20/t2_tf_phys_emg_post_aux_ctx30_cwt_np_trim_0_5_s13",
+    "git_sha": "7aaa39c6618125ccc7f80a628fc33b27640e6bed",
+    "command": "python -m task_3.train_t2 --config configs/U20_t2_tf_phys_emg_post_aux_ctx30_cwt_np_trim_0_5.yaml --seed 13 --fold all --device cuda",
+    "seed": 13,
+    "gpu": "NVIDIA GeForce RTX 2080 SUPER",
+    "date": "2026-11-20T01:44:07"
+   },
+   {
+    "run": "runs/U20/t2_tf_phys_emg_post_aux_ctx30_cwt_np_trim_0_5_s14",
+    "git_sha": "7aaa39c6618125ccc7f80a628fc33b27640e6bed",
+    "command": "python -m task_3.train_t2 --config configs/U20_t2_tf_phys_emg_post_aux_ctx30_cwt_np_trim_0_5.yaml --seed 14 --fold all --device cuda",
+    "seed": 14,
+    "gpu": "NVIDIA GeForce RTX 2080 SUPER",
+    "date": "2026-11-20T02:12:03"
+   },
+   {
+    "run": "runs/U20/t2_tf_phys_emg_post_aux_ctx30_cwt_np_trim_0_5_s15",
+    "git_sha": "7aaa39c6618125ccc7f80a628fc33b27640e6bed",
+    "command": "python -m task_3.train_t2 --config configs/U20_t2_tf_phys_emg_post_aux_ctx30_cwt_np_trim_0_5.yaml --seed 15 --fold all --device cuda",
+    "seed": 15,
+    "gpu": "NVIDIA GeForce RTX 2080 SUPER",
+    "date": "2026-11-20T02:39:58"
+   },
+   {
+    "run": "runs/U20/t2_tf_phys_emg_post_aux_ctx30_cwt_np_trim_0_5_s16",
+    "git_sha": "7aaa39c6618125ccc7f80a628fc33b27640e6bed",
+    "command": "python -m task_3.train_t2 --config configs/U20_t2_tf_phys_emg_post_aux_ctx30_cwt_np_trim_0_5.yaml --seed 16 --fold all --device cuda",
+    "seed": 16,
+    "gpu": "NVIDIA GeForce RTX 2080 SUPER",
+    "date": "2026-11-20T03:07:56"
+   },
+   {
+    "run": "runs/U20/t2_tf_phys_emg_post_aux_ctx30_cwt_np_trim_0_5_s17",
+    "git_sha": "7aaa39c6618125ccc7f80a628fc33b27640e6bed",
+    "command": "python -m task_3.train_t2 --config configs/U20_t2_tf_phys_emg_post_aux_ctx30_cwt_np_trim_0_5.yaml --seed 17 --fold all --device cuda",
+    "seed": 17,
+    "gpu": "NVIDIA GeForce RTX 2080 SUPER",
+    "date": "2026-11-20T03:35:52"
+   }
+  ],
+  "prior_run": "runs/U6/t2_post_aux_cwt_np_trim_0_5_s12"
+ }
+}

@@ -1,0 +1,68 @@
+# U18 (E19 (b) rechecked on cut streams), GRU arm: configs/U6_t2_post_aux_cwt_np_trim_0_5.yaml (an S9 member recipe,
+# training cuts of 0..5 min) plus the 30-s raw context encoder (model.ctx, as configs/E19_t2_tf_ctx30_swa.yaml) next
+# to the window CNN and the Morlet encoder. Rule: experiments-updated.md U18.
+#   .venv/bin/python -m task_3.train_t2 --config configs/U18_t2_post_aux_ctx30_cwt_np_trim_0_5.yaml --seed S --fold cv --device cuda
+exp: U18
+tag: t2_post_aux_ctx30_cwt_np_trim_0_5
+model_name: T2 E05 + post-N2 aux, 100% fixed epochs, swa, N2 cwt encoder (next to the raw CNN), phase-free, streams cut at U[0, 5 min] (U6) + 30-s context encoder (U18)
+t1_config: configs/E02_t1_mlp.yaml
+t1_summary: false
+model:
+  proj: 48                # linear projection of the 137 standardized features (0 = CNN only)
+  hidden: 96
+  dropout: 0.3
+  in_drop: 0.1
+  phase: false            # no 30-s phase input (human decision 2026-11-16); its weights are held at 0
+  cnn:                    # task_3.model_t2.WindowCNN: 6 derivations, sign-log companding, stem + 3 dilated res blocks
+    width: 32
+    width2: 64
+    emb: 32               # embedding concatenated to the projected features
+    k: 7
+    dropout: 0.1
+  tfe:                    # N2: task_3.model_t2.TFEncoder (cwt); own per-window aux CE (beta_aux)
+    kind: cwt
+    emb: 32
+    width: 64
+    dropout: 0.1
+  ctx:                    # E19 (b): task_3.model_t2.ContextCNN over the last 30 s (6 windows) at 128 Hz, masked at the stream start
+    n_win: 6
+    width: 32
+    width2: 64
+    emb: 32               # embedding next to the window CNN's and the Morlet encoder's
+    k: 7
+    stride: 8             # 3840 samples -> 480 -> 4 x (dilated res block + 2x pool) -> 30 steps of 1 s
+    dils: [1, 2, 4, 8]
+    dropout: 0.1
+  rel:                    # E05: task_3.model_t2.RelFeatures on the 23 REL_FEATS (x - baseline)
+    kinds: [med]                  # median of the first 36 windows (3 min), frozen afterwards
+train:
+  lr: 0.002
+  weight_decay: 0.05
+  batch_size: 16
+  max_epochs: 150
+  patience: 10
+  beta_ce: 0.5
+  beta_aux: 0.5           # per-window 17-class CE on the CNN embedding (training only)
+  amp: true               # fp16 autocast for the CNN in training (2080: no bf16); evaluation is float32
+  ctx_ckpt: true          # E19 (b): recompute the context encoder's activations in backward (8 GB card)
+  es_frac: 0                # E21: no early-stopping split, fixed epochs
+  epochs: [34, 34, 33, 29, 29]   # per fold: analysis/e21_epochs.py (median head-B best epoch of E15 t2_post_aux s0-s2, / 0.85)
+  epochs_public: 21         # E12: public split (500 -> 40), analysis/e21_epochs.py --public
+  epochs_all: 27            # E12: all 540 (final), analysis/e21_epochs.py --all
+  epochs_mult: 1.5        # U2: a trimmed epoch holds ~40% of the windows of an untrimmed one
+  swa_frac: 0.25           # E23 (b): mean of the end-of-epoch weights of the last 25% of the epochs
+  aug:                    # E09: train_t2.augment (training windows only)
+    p_swap: 0.5
+    gain: [0.7, 1.4]
+    noise: 1.0            # uV, max sd (gamma-band rms is ~1.4 uV)
+    p_drop: 0.15
+  post:                   # E15: post-N2 windows of the T2 training recordings (training only, class 0)
+    n: 60                 # first n of the 60 windows (300 s) after the last evaluation window
+    aux: 1.0              # weight per post window in the CNN aux CE (an evaluation window weighs 1)
+    ce_b: 0.0             # weight per post window in head B's CE (0 = the GRU never trains on them)
+  trim:                   # U2: train_t2.trim_cfg; streams start at a random cut (Nov 16 sealed update)
+    min_s: 0
+    max_s: 300            # U6: each epoch a recording's cut is uniform on 0..5 min
+    step_s: 5             # any window
+    keep_s: 5             # a trimmed stream keeps at least one window before N2, else the recording sits the epoch out
+    eval_s: [0, 60, 120, 180, 240, 300, 315, 325, 360, 420, 480, 540, 600, 615, 625, 720, 900, 1200]   # the train-range x evaluation-cut matrix; tCV = 180, 300, 420, 600

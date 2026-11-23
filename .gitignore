@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[oc]
+.pytest_cache/
+.ruff_cache/
+*.egg-info
+
+# Virtual environments (scripts/setup_env.sh)
+.venv
+.venv-*
+
+# The data release, the window cache, training runs and built packages (all rebuilt by scripts/train.sh)
+data/
+cache/
+runs/
+runs_*/
+submissions/

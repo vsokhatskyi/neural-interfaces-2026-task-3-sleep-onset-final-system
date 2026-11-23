@@ -1,0 +1,23 @@
+# E02 T1 v1: MLP evidence + Bayesian accumulation over the onset time + exact Bayes decision.
+#   uv run python -m task_3.train_t1 --config configs/E02_t1_mlp.yaml --seed S --fold cv|public|all
+exp: E02
+tag: t1_mlp
+evidence: mlp            # mlp (packageable) | gbdt (training-only comparison with analysis/quick_bayes.py)
+model:
+  hidden: 128
+  dropout: 0.3
+  n_members: 1           # MLPs per model (log-probabilities averaged)
+  t_max: 2400.0          # onset grid 0..t_max s, step 5 (public max onset: 1500 s)
+  zclip: 6.0             # clamp of the standardized features
+train:
+  epochs: 5              # inner-split val NLL: 2.157 at 5 epochs vs 2.245 at 30 (overfits)
+  batch_size: 512
+  lr: 0.002
+  weight_decay: 0.01
+inner_folds: 3           # GroupKFold by subject inside the training recordings
+prior:
+  bandwidth: 40.0        # Gaussian KDE of training onsets (s)
+  floor: 1.0e-6          # added to the normalised prior on every grid point
+tune:                    # picked on inner OOF of the training recordings only
+  alphas: [0.05, 0.075, 0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5, 0.65, 0.8, 1.0]
+  lams: [0.5, 0.6, 0.7, 0.8, 0.85, 0.9, 0.93, 0.97]
