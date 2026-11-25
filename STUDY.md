@@ -4,36 +4,40 @@
 
 A causal model reads a 4-channel consumer EEG headband in 5-s windows and predicts the time left until the first
 N2 epoch, under a metric that weighs the last 40 s before onset most. Over ten days of a competition about 400
-models were cross-validated on 540 nights of 203 adults; this report reruns and rescores them under one protocol.
+models were cross-validated on 540 at-home recordings of 203 participants; this report reruns and rescores them
+under one protocol.
 
 - **Where the stream starts mattered more than any model.** When the organisers cut the opening minutes of every
-  test recording, the best model trained on full streams went from 35.97 s (cross-validation) to 42.88 s, and to
-  52.31 s on the sealed set, the level of a constant guess. Over 30 recipes, the full-stream score does not
-  predict the cut-stream score (rank correlation −0.25); models that attend over the whole stream lost the most.
-  Training on streams cut at random points is worth 14 s to a single network (section 6.1). Every recipe
-  retrained this way scores 33.8–35.0 s, and four sequence-model families trained this way are within 0.6 s of
-  one another (section 6.2).
+  test recording, the best model trained on full streams went from 35.97 s (cross-validation) to 42.88 s on cut
+  streams, although a constant guess does better on them (62 → 52 s), and to 52.31 s on the sealed set, the level
+  of a constant guess. Over 30 recipes, the full-stream score does not predict the cut-stream score (rank
+  correlation −0.25); models that attend over the whole stream lost the most on average. Training on streams cut
+  at random points is worth 14 s to a single network (section 6.1). Every recipe retrained this way scores
+  33.8–35.0 s, and four sequence-model families trained this way are within 0.6 s of one another (section 6.2).
 - **What a single network needs** (one recipe, three seeds per change): learned encoders of the raw window, a
   convolutional network and a Morlet-wavelet encoder (5.3 s together); augmentation (6.1 s, most of it from
   zeroing a random channel for whole recordings: 3.8 s); an auxiliary loss on each window's embedding (1.3 s);
   weight averaging (1.8 s for one network, 0.4 s in a pool of three). More training subjects help at about 1.4 s
-  per doubling, and the curve has not flattened at 203 subjects. The 160 hand-crafted features it started from
-  are not needed: removing them makes the two GRU recipes 0.24–0.56 s better over five seeds (not the
-  transformer). A pool of featureless networks is no better than one of feature networks, but a pool that mixes
-  both kinds beats a feature-only pool of the same size: by 0.08–0.16 s on the seeds that prompted the
-  comparison, by about 0.06–0.07 s on independent seeds. It is the only gain found after the final composition
-  was fixed (section 6.3).
+  per doubling, and the curve has not flattened at 203 subjects. A single network does not need the 160
+  hand-crafted features it started from: removing them makes the two GRU recipes 0.24–0.56 s better over five
+  seeds (not the transformer). A pool of featureless networks is no better than one of feature networks, but a
+  pool that mixes both kinds beats a feature-only pool of the same size: by 0.08–0.16 s on the seeds that
+  prompted the comparison, by about 0.06–0.07 s on independent seeds. It is the only gain found after the final
+  composition was fixed (section 6.3).
 - **What the networks read** (section 6.4). The two electrodes behind the ears carry the EEG: without them a
   network is barely better than a constant, while the forehead pair adds 0.8 s. The networks read the balance
   between frequency bands, not the amplitude. More slow power, or less fast power, moves predictions toward
   sleep onset. Doubling the 16–30 Hz band alone costs 31–41 s, doubling the whole signal 3.5 s. Noise up to the
-  training level is harmless; 5 µV costs 14–16 s. Stronger augmentation trades 0.5 s on clean data for 2–4 s
-  under heavy noise, a gain error or lost electrodes, and 13 s under a tilt of the spectrum.
+  training level is harmless; 5 µV costs 13.5–16 s. Stronger augmentation costs 0.5 s on clean data and saves
+  2–4 s under heavy noise, a gain error or lost electrodes (three seeds), and 13 s under a tilt of the spectrum
+  (one seed).
 - **The decision rule is worth more than any network change.** Turning the predicted distribution into the
-  answer that minimises the expected metric beats a plain median by about 20 s and a weighted median by 1.3 s. A
-  model judged by its posterior's median would look worse than a constant (section 8.1).
+  answer that minimises the expected metric (a metric-weighted median over onset times) beats a plain median by
+  about 20 s, and the same weighted median taken only at the 17 class mid-points by 1.3 s. A model judged by its
+  posterior's median would look worse than a constant (section 8.1).
 - **Pooling.** The final 24-network pool is 0.97 s better than its average network. Mixing recipes beats more
-  seeds of one recipe, and returns shrink fast: 33.17 + 0.18 / seeds for four recipes (section 8.1).
+  seeds of one recipe, and returns shrink fast: cut-stream CV = 33.17 + 0.18 / seeds for four recipes
+  (section 8.1).
 - **Single-network gains often vanish in the pool.** Three training settings that improved every network made
   the pool worse: they made the networks more alike, and the lost diversity cancelled 70–160 % of their gain. A
   narrower training-cut range did the opposite (no better alone, 0.30 s better pooled). Screen changes on pools,
@@ -50,8 +54,8 @@ models were cross-validated on 540 nights of 203 adults; this report reruns and 
 
 ## 1. The task
 
-A person lies down wearing a Muse headband (four dry electrodes: TP9 and TP10 behind the ears, AF7 and AF8 on
-the forehead; 128 Hz). Every 5 s the model receives the latest 5-s window of raw signal (4 × 640 samples, in
+A person lies down wearing a Muse S-family headband (four dry electrodes: TP9 and TP10 behind the ears, AF7 and
+AF8 on the forehead; 128 Hz). Every 5 s the model receives the latest 5-s window of raw signal (4 × 640 samples, in
 microvolts, unfiltered) and must say how many seconds remain until the first epoch of stage N2 sleep, the
 conventional marker of sleep onset. Predictions are clipped to [0, 600] s, so "10 minutes or more" is one answer.
 
@@ -63,17 +67,19 @@ Neural Interfaces 2026 competition; the evaluation runs on a hidden ("sealed") s
 (under 40 s, 40–90 s, 90–300 s, 300 s and more) and the bin means are combined with weights 10, 5, 3 and 1 (W-bMAE,
 in seconds). Recording scores are averaged separately over subjects seen in training and unseen subjects, and the
 final score is the mean of the two. The weights put 53 % of the score on the last 40 s before onset, so a model
-must be precise near onset and may be rough far from it. A constant 35 s scores 62 on the public data.
+must be precise near onset and may be rough far from it. A constant 35 s scores 62 on full streams of the 540
+public recordings, and 52 on streams without their opening minutes (next paragraph, section 3).
 
 **The protocol changed once, and that change shapes this report.** Until November 16, 2026, each sealed
 recording was streamed from its start. On November 16 the organisers removed "the opening minutes" of every
-sealed recording (the length is not published) and rescored all entries. Models that had learned "the first
-minutes of a stream are far from onset" lost 11–17 s overnight and fell to the level of a constant. Everything
-after that date was trained on streams that start at a random point (section 4.1).
+sealed recording (the length is not published) and rescored all entries. Our network entries, which had learned
+"the first minutes of a stream are far from onset", lost 11–17 s overnight (the feature-model entry 6 s), and all
+of them fell to the level of a constant. Everything after that date was trained on streams that start at a random
+point (section 4.1).
 
 ## 2. Data
 
-- **Public release:** NEMAR `nm000287` v1.0.0: 540 overnight-onset recordings of 203 adults (1–5 nights each),
+- **Public release:** NEMAR `nm000287` v1.0.0: 540 at-home EEG recordings of 203 participants (1–5 each),
   157 h of signal, 80,975 evaluation windows (all windows before N2). One label per recording: the time of the
   first N2 epoch (60–1500 s after the recording start, median 690 s). No hypnogram.
 - **Signal:** no filter, DC offsets and drifts present; the ear channels are about twice as noisy as the
@@ -125,9 +131,12 @@ after that date was trained on streams that start at a random point (section 4.1
   A sequence model integrates the windows: a one-layer GRU (96 units) or a two-layer causal transformer (64-d, four
   heads, relative position biases, a key-value cache for streaming). The head gives probabilities over 17 classes
   of remaining time (edges 0, 10, 20, 30, 40, 50, 60, 75, 90, 120, 150, 200, 250, 300, 400, 500, 600 s).
-- **The decision.** The class distribution and a prior over the onset time give a posterior over the onset; the
-  prediction is the value that minimises the expected W-bMAE under it (a metric-weighted median). It is exact, not
-  learned, and the same for every network and pool.
+- **The decision.** The class distribution and a prior over the onset time give a posterior over the onset: each
+  class's probability is spread over the onset times inside it in proportion to the prior (every class keeps its
+  total, so the prior only shapes a class from the inside), and only onsets not yet reached count. The prediction
+  is the value that minimises the expected W-bMAE under that posterior: the median of the remaining time with each
+  onset time weighted by its probability and by the weight the current window would carry if that onset were the
+  truth (section 8.1). It is exact, not learned, and the same for every network and pool.
 - **Training.** Cross-entropy of the class head, an auxiliary cross-entropy on each window encoder's embedding,
   and a metric-weighted L1 on a second (regression) head that is not used at test time. AdamW, fixed epochs, the
   mean of the end-of-epoch weights over the last quarter of training, augmentation per recording (left/right
@@ -151,6 +160,13 @@ Four recipes, all trained on cuts of 0–5 min, with the post-onset windows in t
 
 The final entry pools six seeds of each (24 networks, 11.8 million weights, 9.6 ms per call on an RTX 2080 SUPER).
 
+**Names.** In the recipe names `pa` stands for the post-onset windows in the auxiliary loss (configuration name
+`post_aux`), a leading `t` for the transformer in place of the GRU, `pe` for the muscle-activity features
+(`phys_emg`) and `ctx` for the 30-s context encoder; `tpe+post+ctx` writes its post-onset windows out as `+post`.
+`no_feat` (sections 6.1, 6.4) is `pa` without the hand-crafted features (items 1 and 2). S-numbers are our
+competition entries (section 9 lists a selection). The E05 recipe is the GRU over the features with the raw CNN,
+the relative features and augmentation, trained on full streams (section 5.2).
+
 ## 5. Individual models
 
 ### 5.1 Baselines
@@ -169,12 +185,14 @@ below should be read against about 52 on cut streams.
 
 ### 5.2 Every model family on full and cut streams
 
-The project made 414 cross-validated runs (38 experiments). Before November 16 every model was trained and
-evaluated on full streams. For this report the fold networks of 78 of those runs (30 recipes) were rescored on
-cut streams, without retraining, after checking that each run reproduces its stored CV exactly: all 78 do.
+The project made 465 cross-validated runs (38 experiments; 87 of them trained for this report after the
+competition closed). Before November 16 every model was trained and evaluated on full streams. For this report
+the fold networks of 78 of those runs (30 recipes) were rescored on cut streams, without retraining, after
+checking that each run reproduces its stored CV exactly: all 78 do.
 
 | Trained on full streams (seeds) | CV, full streams | tCV, cut streams | Change |
 |---|---|---|---|
+| *Reference:* constant 35 s | 61.94 | 51.85 | −10.09 |
 | GRU over the 137 features (3) | 43.37 | 41.62 | −1.75 |
 | + raw-window CNN (3) | 41.48 | 40.96 | −0.52 |
 | temporal CNN in place of the GRU (1) | 39.82 | 39.45 | −0.36 |
@@ -193,26 +211,29 @@ cut streams, without retraining, after checking that each run reproduces its sto
 | `pa+ctx` (3) | 38.13 | 33.85 | −4.28 |
 
 - **The full-stream score does not predict the cut-stream score.** Over the 30 recipes the rank correlation between
-  CV and tCV is −0.25: if anything, the better a model was on full streams, the more it lost. The S6 pool, the best
-  full-stream entry (18 networks, CV 35.97), scores tCV 42.88 on cut streams, about as well as the plain GRU over
-  the features (41.62).
+  CV and tCV is −0.25 (p 0.19): if anything, the better a model was on full streams, the more it lost. The S6
+  pool, the best full-stream entry (18 networks, CV 35.97), scores tCV 42.88 on cut streams, about as well as the
+  plain GRU over the features (41.62).
 - **It fails at the start of the stream and recovers later.** With 1–3 minutes left to N2 at the first window, the
   S6 pool scores 58–63 per recording, worse than a constant 35 s (24–32). With more than 10 minutes left it scores
   37.6–37.8, *better* than the pools retrained on cut streams (40.4–41.3; section 5.3). Its AUC for "N2 is 5
   minutes or more away" is 0.68 in the first minute after the cut and 0.86 after ten minutes, as high as the
   retrained pools. Its probabilities are poorly calibrated on cut streams (expected calibration error 0.144
   against 0.024–0.039 for the retrained networks).
-- **What a model loses depends on how much it learned about the stream's start.** The early models (early stopping,
-  no augmentation, features or a raw CNN) lose nothing. The models trained longer, with augmentation, weight
-  averaging and richer encoders, lose 6–15 s. Models that attend over the whole stream (transformer, GRU +
-  attention) lose 11–29 s. The temporal CNN, which only sees a fixed window of the past, loses nothing. This ordering
-  fits one explanation: the more capacity a model has to learn "the first minutes of a stream are far from N2", the
-  more it is hurt when the first minutes are cut. It is an interpretation, not a measured cause.
+- **What a model loses depends on how much it learned about the stream's start.** Cut streams are easier: a
+  constant scores 10 s better on them, so a change near zero is already a loss against the constant. The early
+  models (early stopping, no augmentation, features or a raw CNN) lose nothing in absolute terms and 8–10 s
+  against the constant. The models trained longer, with augmentation, weight averaging and richer encoders, lose
+  3–13 s (the Morlet encoder in place of the raw CNN 32 s, one seed). Models that attend over the whole stream
+  (transformer, GRU + attention) lose 9–29 s. The temporal CNN, which only sees a fixed window of the past, loses
+  nothing. This ordering fits one explanation: the more capacity a model has to learn "the first minutes of a
+  stream are far from N2", the more it is hurt when the first minutes are cut. It is an interpretation, not a
+  measured cause.
 - **The 30-s phase input helps on full streams and hurts on cut ones.** Without it the recipe is 1.0 s worse on
   full streams (39.19 against 38.16) and 0.9 s better on cut streams (45.89 against 46.76): a cut moves the phase,
   so the input misleads.
-- **On the unseen regime the seeds disagree.** The seed sd of a full-stream recipe on cut streams is 0.2–7.6 s,
-  against 0.1–0.2 s for most recipes retrained on cut streams.
+- **On cut streams, which they never met in training, the seeds disagree.** The seed sd of a full-stream recipe
+  on cut streams is 0.2–7.6 s, against 0.1–0.2 s for most recipes retrained on cut streams.
 - **Retraining on cut streams is worth more than every architecture change combined.** Every retrained recipe scores
   33.8–35.0 tCV, at least 4.4 s better than the best full-stream model on cut streams (39.45, one seed). On full
   streams a retrained network is only 0.4 s worse than its twin trained there (section 6.1).
@@ -258,7 +279,7 @@ scores stay within about 2 s, for single networks and pools alike. Seen and unse
 *Figure 2. Mean recording score by the time from the first delivered window to N2 (tCV cuts). Full-stream training fails when N2 comes 1–5 minutes into the stream; far from onset it is slightly better.*
 
 **Discrimination.** The area under the ROC curve for "N2 is 5 minutes or more away" is 0.853–0.855 for every
-single recipe and 0.860 for the pools; for "less than 90 s away" 0.941–0.943 and 0.945. The models trained on
+single recipe and 0.860–0.861 for the pools; for "less than 90 s away" 0.941–0.943 and 0.945. The models trained on
 full streams reach only 0.81–0.82 and 0.90–0.93 on cut streams. The first minute after the stream starts is the
 hardest (0.81 for "5 minutes or more"; the S6 pool 0.68); from five minutes on the networks reach 0.85.
 
@@ -274,9 +295,9 @@ The errors are mostly a property of the night, not of the sleeper.
 
 ### 6.1 Component ablation of one recipe
 
-The base is `pa` (GRU; items 1–4 and 6 of section 4.1; post-onset windows in
-the auxiliary loss; trained on cuts of 0–5 min), the cheapest recipe of the final pool. Eleven cross-validated
-seeds put it at tCV 34.44 ± 0.17. Each arm changes one thing and is trained with seeds 0–2; d is the arm minus the
+The base is `pa` (GRU; items 1–4 and 6 of section 4.1; post-onset windows in the auxiliary loss; trained on cuts
+of 0–5 min), the cheapest recipe of the final pool. Eleven cross-validated seeds (the ten of section 8.1 and one
+more) put it at tCV 34.44 ± 0.17. Each arm changes one thing and is trained with seeds 0–2; d is the arm minus the
 base on the same seeds (negative = the component hurts), with a 95 % interval that combines the subject bootstrap
 and the seed spread. "Pool d" compares the arm's 3-seed pool with the base's (33.84): does the effect survive
 averaging over seeds? Five arms come from earlier experiments on the same code path (the trainer reproduces a
@@ -315,19 +336,21 @@ What the table says:
   Removing either one alone costs less than half of that (raw CNN 2.0, Morlet 1.05): each can partly stand in for
   the other. Among time-frequency encoders the Morlet wavelets (log-spaced, 3 → 7 cycles) beat a short-time Fourier
   transform and band-power sequences by 0.4–0.5 s.
-- **The hand-crafted features are not needed, and may hurt.** Next to the two learned encoders, the 137 window
-  features and the 23 sleeper-relative ones made `pa` 0.49 s worse on all three seeds (−0.40, −0.44, −0.63) and at
-  every cut. The relative features alone are worth nothing either way. This is the only arm that improves on the
-  base, and the gain survives pooling. Section 6.3 tests whether it holds for the other recipes.
+- **A single network does not need the hand-crafted features, and may be better without them.** Next to the two
+  learned encoders, removing the 137 window features and the 23 sleeper-relative ones made `pa` 0.49 s better on
+  all three seeds (d = −0.40, −0.44, −0.63) and at every cut. The relative features alone are worth nothing either
+  way. This is the only removal that improves on the base, and the gain survives pooling over seeds. Section 6.3
+  tests whether it holds for the other recipes, and finds that in a pool of recipes the feature networks are worth
+  keeping next to featureless ones.
 - **Weight averaging and pooling do much the same job.** Averaging the weights of the last quarter of the epochs is
   worth 1.8 s to a single network, but only 0.4 s to a pool of three seeds. Both average out one network's noise.
 - **Small or not measurable on one recipe:** the post-onset windows in the auxiliary loss, elapsed time, the
   training-cut range and the choice of sequence model. Their intervals include zero. The cut range and the second
-  sequence model matter in the pool of several recipes instead (sections 5.3 and 8.1).
+  sequence model matter in the pool of several recipes instead (sections 5.3, 8.1 and 8.2).
 
 **A wider ablation** (three seeds per arm, as above): the four
 augmentations one at a time, the amount of training data, and each learned encoder alone without the hand-crafted
-features.
+features (against `no_feat`, `pa` without them).
 
 | Change | Against | d (single) | 95 % interval | Folds better | Pool d |
 |---|---|---|---|---|---|
@@ -383,7 +406,7 @@ quartet, mean over the three seeds.)
 
 - **Trained on cut streams, the families are within 0.6 s of each other.** The GRU is best; only GRU + attention is
   clearly worse. On full streams the order is different (the temporal CNN best, GRU + attention last, all within
-  0.4 s). The families that lost 11–29 s when trained on full streams and scored on cut ones (section 5.2) are
+  0.4 s). The families that lost 9–29 s when trained on full streams and scored on cut ones (section 5.2) are
   ordinary once trained for the cut: their collapse came from the training regime, not from the architecture.
 - **A third family adds nothing to the pool** (−0.02 and +0.05 s as a fifth member). The transformer is in the
   final pool as a different error family next to the GRU (sections 5.3, 8.2), not as a better single network.
@@ -403,7 +426,7 @@ left out: without the input projection it also loses its muscle features and bec
 | `pa+ctx` (GRU + context) | −0.24 | [−0.64, +0.17] | 3/5 | −0.10 |
 | `tpa+ctx` (transformer + context) | +0.03 | [−0.27, +0.32] | 2/5 | +0.08 |
 
-The GRU recipes gain, most of all on full streams and short cuts (−0.7 to −0.9 s at cut 0); the transformer does
+The GRU recipes gain, most of all on full streams and short cuts (−0.8 to −0.9 s at cut 0); the transformer does
 not. Two more seeds (3 and 12, trained afterwards) agree: over five seeds `pa` −0.56 (better on 5 of 5 seeds),
 `pa+ctx` −0.24 (5 of 5), `tpa+ctx` +0.03 (2 of 5). Pools of equal size tell two different stories depending on how
 the featureless networks enter:
@@ -420,12 +443,12 @@ the featureless networks enter:
 
 - **Replacing does nothing; mixing helps.** A pool of featureless networks is no better than a pool of feature
   networks, even though two of its three recipes are better one by one. A pool that holds both kinds is 0.08–0.16 s
-  better than a feature-only pool of the same size, on every reference set and at every cut (−0.1 to −0.25 s).
+  better than a feature-only pool of the same size, on every reference set and at every cut (−0.03 to −0.25 s).
   S11 plus the nine featureless networks scores 33.06 against S11's 33.15; the count alone would explain about
   0.03 s of that.
 - **So the networks without hand-crafted inputs are a different error family,** as the transformer was to the GRU
-  (section 5.3). They are the only addition since the final composition was fixed that moved a pool by more than
-  the seed noise. The competition had closed when this was measured; at the sealed set's ratio of 0.95–0.96 it
+  (section 5.3). They are the only addition since the final composition was fixed that moved a pool the same way
+  in every comparison. The competition had closed when this was measured; at the sealed set's ratio of 0.95–0.96 it
   corresponds to about 0.1 s on these seeds and about 0.06 s on independent ones (next bullet).
 - **On independent seeds the mixing gain is about half as large.** The rows above reuse the featureless networks
   whose result prompted the comparison. Seeds 3 and 12 of the three featureless recipes were then trained to check
@@ -438,7 +461,9 @@ the featureless networks enter:
   | S15's 24 + twelve featureless networks against S15's 24 alone | −0.10 | [−0.19, −0.00] | 4/5 |
   | S15's 24 + twelve feature networks against S15's 24 alone | −0.04 | [−0.09, +0.02] | 3/5 |
 
-  Every one of the seven mixed-against-feature-only comparisons is negative (−0.05 to −0.16), but on independent
+  (The second and third reference sets of the first row share seed 16, so the three are not independent.)
+
+  Every one of the eight mixed-against-feature-only comparisons is negative (−0.05 to −0.16), but on independent
   seeds each interval includes zero. The best estimate of what mixing in featureless networks adds over the same
   number of feature networks is about −0.06 to −0.07 s on tCV; at the sealed set's ratio about 0.06 s. Next to the
   final 24-network composition, twelve featureless networks are worth 2.5 times as much as twelve more feature
@@ -446,11 +471,11 @@ the featureless networks enter:
 
 ### 6.4 Electrodes, and signals the networks were not trained on
 
-The Muse S records TP9 and TP10 behind the ears and AF7 and
-AF8 on the forehead, all against a reference at Fpz in the middle of the forehead. Two questions: which electrodes
-carry the information, and how a trained network copes with a lost electrode, another amplifier gain or more noise
-than it saw in training. Nothing in this section was retrained except the electrode arms of the first table; the
-rest scores trained networks on altered windows, with the hand-crafted features recomputed from them.
+The headband records TP9 and TP10 behind the ears and AF7 and AF8 on the forehead. Muse headbands use a reference
+at Fpz, in the middle of the forehead (the release lists the reference as unconfirmed). Two questions: which
+electrodes carry the information, and how a trained network copes with a lost electrode, another amplifier gain or
+more noise than it saw in training. Nothing in this section was retrained except the electrode arms of the first
+table; the rest scores trained networks on altered windows, with the hand-crafted features recomputed from them.
 
 **Networks trained on one pair of electrodes** (`no_feat`'s recipe with the other pair zeroed in every training
 and test window; three seeds), against `no_feat` with all four (33.82 on the same seeds):
@@ -483,13 +508,13 @@ epoch):
 (The control, nothing zeroed, reproduces the stored scores exactly.)
 
 - **The ear electrodes carry the EEG.** Without both of them a network is barely better than a constant prediction
-  (49.5 against 51.8); with either one it loses about 1 s. The forehead electrodes sit 3–4 cm from the reference, so they record small
-  potential differences, dominated by eye movements and frontal muscle; losing both costs 1.7 s, losing one about
-  0.5 s.
-- **Without the ears the network believes sleep is near.** Windows more than 5 min before N2 are predicted at 78 s on
-  average (265 s with all channels): a flat temporal signal with only the frontal channels left looks like a stream
-  close to N2. The cost sits almost entirely far from onset (bins 2–3), where the metric weighs least, which is why
-  the tCV change, though large, is not larger.
+  (49.5 against 51.8); with either one it loses about 1 s. If the reference is at Fpz, the forehead electrodes sit
+  3–4 cm from it, so they record small potential differences, dominated by eye movements and frontal muscle;
+  losing both costs 1.7 s, losing one about 0.5 s.
+- **Without the ears the network believes sleep is near.** On full streams, windows more than 5 min before N2 are
+  predicted at 85 s on average (78–89 s over the three seeds; 265 s with all four channels): a flat temporal
+  signal with only the frontal channels left looks like a stream close to N2. The cost sits almost entirely far
+  from onset (bins 2–3), where the metric weighs least, which is why the tCV change, though large, is not larger.
 - One electrode lost is a mild failure; the channel drop in training was enough for that. Both ears at once were
   lost in 2 % of the training recordings per epoch (0.15²), too rarely for the networks to learn to do without
   them.
@@ -519,9 +544,9 @@ Dose curves on seed 0 (the 2 and 5 µV, ×0.5 and ×2 points are the three-seed 
 - **The three networks react alike.** Neither the hand-crafted features nor the context encoder protect or expose
   a network; the features are recomputed from the altered windows and move with them.
 - **Noise is harmless up to the training maximum and costly soon after it.** 1 µV costs nothing, 3 µV about 3 s,
-  5 µV 14–16 s, as much as losing both ear electrodes. Added noise makes every network predict N2 further away
-  (+22 to +30 s on average, in every target bin): broadband power at high frequencies reads as wakefulness, as the
-  band results below also show.
+  5 µV 13.5–16 s, as much as losing both ear electrodes. Noise of 5 µV makes every network predict N2 further away
+  (+22 to +30 s on average, in every target bin; 2 µV +8 s for `pa`): broadband power at high frequencies reads
+  as wakefulness, as the band results below also show.
 - **Gain is tolerated inside the training range and asymmetric outside it.** Doubling the amplitude costs 3.4–3.6 s,
   halving it 0.5–1.2 s. ×1.4 on all four channels at once already costs 0.7–0.9 s, though each channel met ×1.4
   in training: the gains were drawn per channel, so all four high together was rare. A device with another
@@ -543,16 +568,17 @@ same perturbation, in absolute tCV):
 | both ears lost | +14.3 | +11.2 | **−2.56 [−3.11, −2.01]** | +19.9 | +8.57 |
 
 (`aughi`: gain 0.5–2.0, noise up to 2 µV, channel drop 0.3; `auglo`: no noise, no channel drop. Both keep the
-left/right swap. The rows in bold are better on all five folds.)
+left/right swap. In the `aughi` column, bold marks a difference that is better on all five folds with an interval
+that excludes zero; the bold `auglo` cell is the failure discussed below.)
 
-- **Stronger augmentation trades 0.50 s on clean data for robustness** (0.44–0.55 per seed), as expected before
+- **Stronger augmentation costs 0.50 s on clean data and buys robustness** (0.44–0.55 per seed), as expected before
   the runs: it loses less under every perturbation, and under gain ×2, noise of 5 µV or both ears lost it is
   2.2–4.1 s better than the standard recipe in absolute terms (1.7–5.8 s per seed, better on every seed, as the
-  follow-up expected). Under a tilt of the spectrum it gains far more, 13 s (next tables). For data from the same
-  device and release the standard recipe is the better choice; for uncalibrated hardware or noisier recordings,
-  the stronger one.
+  follow-up expected). Under a tilt of the spectrum it gains far more, 13 s on seed 0 (next tables). For data
+  from the same device and release the standard recipe is the better choice; for uncalibrated hardware or noisier
+  recordings, the stronger one.
 - **Without noise and channel drop a network is fragile everywhere.** One ear electrode lost costs it 34 s (the
-  standard recipe 1.1 s), more than losing both ears (20 s): a single dead channel next to a live one is a pattern
+  standard recipe 1.3 s), more than losing both ears (20 s): a single dead channel next to a live one is a pattern
   it never met. Channel drop in training is what makes a lost electrode a mild failure.
 
 **Frequency bands removed** (one band filtered out of every channel with a zero-phase Butterworth filter on
@@ -615,17 +641,20 @@ near-N2 predictions by less than 2.5 s on each seed, and by −0.1 s in bin 1 on
   The expectation written before the runs (≤ 2 s per arm) held for 5 of 14 arms in each network.
 - **What moves the prediction is the spectral slope.** More slow power, or less fast power, reads as nearer N2,
   and the reverse as further away. This held in the last 90 s for all eight arms of delta, sigma, beta and > 30 Hz,
-  in both networks, as the expectation said. In `no_feat` the reading comes from the Morlet encoder and the raw
-  CNN alone, so the networks learnt it from the signal, not from the hand-crafted features. A steepening of the EEG
-  spectrum's slope from wake into sleep is a known marker of arousal level (Lendner et al., eLife 2020).
+  in both networks, as the expectation said. Sigma (12–16 Hz) sits on the slow side here: more of it reads as
+  nearer N2, which fits sleep spindles, a marker of N2. In `no_feat` the reading comes from the Morlet encoder and
+  the raw CNN alone, so the networks learnt it from the signal, not from the hand-crafted features. A steepening of
+  the EEG spectrum's slope from wake into sleep is a known marker of arousal level (Lendner et al., eLife 2020).
 - **Alpha and theta did not behave as expected, and alpha matters little.** The waking alpha rhythm is the
   textbook marker of sleep onset, but halving or doubling it costs 1.1–1.5 s and moves near-N2 predictions by at
-  most 5 s, in the expected direction for ×2 only. Doubling theta pushes near-N2 predictions away (+11–12 s),
-  against the expectation. On this montage (ears against a forehead reference) the alpha rhythm, which is
-  strongest at the back of the head, is likely weak.
+  most 5 s, in the expected direction only for ×2 in `pa` (in `no_feat` neither direction is). Doubling theta
+  pushes near-N2 predictions away (+11–16 s), against the expectation. On this montage (ears against a forehead
+  reference, if it is the usual Muse reference at Fpz) the alpha rhythm, which is strongest at the back of the
+  head, is likely weak.
 - **The costs are lopsided.** An arm that pushes near-N2 predictions away (beta ×2, delta ×0.5) costs 3–4 times
   more than its opposite, because the metric weighs the last 90 s 10 and 5 times as much as the far bin. Doubling
   beta costs more than removing it (+41 against +18): removal pulls predictions toward N2, where errors are cheaper.
+
 **Dose of the two large bands** (expectation written before these runs: the ±3 dB arms were expected to cost 15–50 % of
 the ±6 dB arms). `pa`; ×0.71 and ×1.41 on seed 0, ×0.5 and ×2 the three-seed means above. tCV change, and the
 shift of near-N2 predictions (bins 0 / 1):
@@ -671,15 +700,17 @@ teaches something different.
 | New inputs of the same 5-s windows (after the Morlet encoder) | physiology groups (spindles, slow waves, eye movements, muscle), slow-band features, coherence, higher frequencies, a 60-s context, a two-window transform | −0.14 (coherence, 3 seeds, 2 of 5 folds) | −0.02 | the front end is saturated (below) |
 | Other data or pretrained encoders | 121 polysomnography nights (BOAS) to train the window encoder; a frozen EEG foundation model (REVE) | −0.14 (BOAS initialisation, 1 seed) | – | calibration does not transfer; the foundation model's window embedding is worse than the hand-crafted features (51–53 against 46 at window level) |
 | Training settings | optimiser, batch size, weight decay, dropout, averaging window, epoch count, loss weights, ordinal loss, distillation, artifact bursts, polarity flips, augmentation strength | −0.16 / −0.35 (learning rate 0.001, 3 seeds, GRU recipes) | +0.04 to +0.07 for the ones that helped single networks | they make the networks more alike (section 8.2) |
-| Decision side | temperature and vector calibration, smoothing over windows, a prior that knows the cut, a stacker over the pooled posterior, the regression head, other pooling rules | – | −0.13 (calibration, 3 of 5 folds); everything else ≥ −0.02 | the exact decision already uses the posterior well |
+| Decision side | temperature and vector calibration, smoothing over windows, a prior that knows the cut, a stacker over the pooled posterior, the regression head (+0.40 pooled, section 8.1), other pooling rules | – | −0.13 (calibration, 3 of 5 folds); everything else ≥ −0.02 | the exact decision already uses the posterior well |
 
 - **The front end hit a ceiling at the Morlet encoder.** How well the pool tells "N2 is more than 5 min away" from
-  "less" stayed at an AUC of 0.85–0.87 in every measurement after it. What did help after that point was about
-  longer time spans or more training signal, not about the 5-s window: the 30-s context encoder, the post-onset
-  windows in the auxiliary loss, and training on cut streams.
-- **Augmentation is the one training setting that matters a lot:** without noise and channel drop a single network
-  loses 3.1 s, and stronger augmentation costs 0.50 s on clean data (and buys robustness, section 6.4). Everything
-  else in training was within ±0.35 s.
+  "less" stayed at an AUC of 0.85–0.87 in every measurement after it. What did help after that point was not about
+  what the encoders see in a 5-s window: the 30-s context encoder (a longer span), training on cut streams (the
+  regime), and featureless networks next to feature networks in a pool (a second error family, section 6.3).
+- **Augmentation is the one training setting in this group that matters a lot:** without it `pa` loses 6.1 s,
+  3.8 s of that from channel drop alone (section 6.1), and stronger augmentation costs 0.50 s on clean data (and
+  buys robustness, section 6.4). Every other setting in the group moved a single network by at most about 0.35 s,
+  except polarity flips (+0.69 s, one seed) and the overfitting check of the epoch count (half the subjects at
+  twice the passes, +3.6 s, one seed).
 - **A leak to watch for.** A stacker fitted on the other four folds' out-of-fold outputs scored −0.58 s; fitted
   without the current fold's test recordings it scored +0.04 to +0.76 s. With folds over subjects, a held-out night
   of a *seen* subject in fold f is an *unseen* recording of its subject's own fold, so "the other folds' out-of-fold
@@ -721,6 +752,26 @@ Decode-only on the fold models of the final four recipes, ten seeds each:
   under uncertainty is far below the posterior's median. Reading the metric's weights into the decision is worth
   about 19 s; spreading each class's probability over onset times by the prior adds 1.3 s. A model judged by a
   plain point estimate would look worse than a constant 35 s (52 on cut streams) however good its posterior is.
+- **Against a regression.** A regression trained with MSE or an unweighted L1 aims at the posterior's mean or
+  median, the last and third rows above. The organisers' published warm-up baselines, other networks on full
+  streams of the 40 public-test recordings, point the same way: with their default regression losses EEGNet (MSE)
+  scored 60.6 and CTNet 60.1 against 60.7 for a constant 35 s; with W-bMAE-aware training CTNet 57.2 and REVE
+  55.9. A regression trained on the metric's own weighted L1 aims at the same weighted median as the exact
+  decision. Every network here has such a head, trained next to the class head on the same layers and not
+  served. On S9's 18 networks (six recipes × three seeds, cuts of 0–5 min):
+
+| | Class head + exact decision | Weighted-L1 regression head |
+|---|---|---|
+| single networks, mean tCV | 34.61 | 34.85 (+0.24) |
+| 18-network pool (geometric pool and one decision; mean of the regression outputs) | 33.55 | 33.95 (+0.40, worse on 4 of 5 folds) |
+| one-seed pools of the six recipes | 33.59–33.67 | +0.38 / +0.41 / +0.43 |
+| pooled MAE per bin 0 / 1 / 2 / 3 (s) | 12.7 / 30.4 / 79.9 / 251.5 | 12.9 / 32.8 / 78.3 / 245.9 |
+
+  Blending the two answers never helps (regression weight 0.1 ±0.000, 0.5 +0.08; the weight chosen on the other
+  four folds +0.02). The regression is better far from N2 and worse in bin 1, which the metric weighs more. Its
+  pool gains 0.90 s over its average network, the class head's 1.07 s. So most of the 20 s comes from aiming at
+  the right target, which a metric-trained regression also does; the class head with the exact decision adds
+  0.24 s per network and 0.40 s in the pool, 0.17 s of it through pooling.
 
 ![Pool tCV by number of networks](figures/fig4_count_curve.png)
 
@@ -826,7 +877,7 @@ harder public test split under a cut.
 
 - **Selection is optimistic.** The best of 62 recipe subsets gained 0.13–0.15 s on three seeds and 0.07 s or
   less in the pools of single seeds; choosing a subset on four folds and scoring the fifth gained nothing
-  (+0.022).
+  (+0.022). A pool picked as the best of many candidates on tCV is therefore optimistic by about 0.05 s.
 - **A seed's quality does not persist.** Across 15 recipes with 3–5 seeds, the variance between seeds is no larger
   than the seed × fold noise (F = 0.64, p = 0.94). S15's seeds rank in the worse quarter of six-seed subsets on
   CV, yet their networks trained on all recordings make our best sealed entry.
