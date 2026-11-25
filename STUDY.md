@@ -3,9 +3,7 @@
 ## Summary
 
 A causal model reads a 4-channel consumer EEG headband in 5-s windows and predicts the time left until the first
-N2 epoch, under a metric that weighs the last 40 s before onset most. Over ten days of a competition about 400
-models were cross-validated on 540 at-home recordings of 203 participants; this report reruns and rescores them
-under one protocol.
+N2 epoch, under a metric that weighs the last 40 s before onset most.
 
 - **Where the stream starts mattered more than any model.** When the organisers cut the opening minutes of every
   test recording, the best model trained on full streams went from 35.97 s (cross-validation) to 42.88 s on cut
@@ -84,9 +82,6 @@ point (section 4.1).
   first N2 epoch (60–1500 s after the recording start, median 690 s). No hypnogram.
 - **Signal:** no filter, DC offsets and drifts present; the ear channels are about twice as noisy as the
   forehead ones; 3–5 % of windows exceed 500 µV.
-- **What we never use:** the recording duration, sample count, annotation events and quality columns (each file
-  ends exactly 300 s after N2, so the duration leaks the label), and the 30-s scoring grid (86 % of onsets fall on
-  it; the competition forbids exploiting how recordings were annotated).
 - **Post-onset windows:** the 300 s after N2 exist in the training files. Some models use the first 60 of these
   windows as extra examples of "onset reached" for an auxiliary loss of the window encoders, never for the
   sequence model and never at test time.
