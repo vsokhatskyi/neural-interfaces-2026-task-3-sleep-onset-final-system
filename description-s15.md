@@ -145,7 +145,7 @@ With t = 5 (k + 1) seconds since the first window received:
 
 Both reach 1 at 30 minutes. The input layer also has six columns for a 30-s phase indicator, a design that S15
 does not use: their first-layer weights start at zero, the inputs are masked during training, and the weights are
-exactly zero in the saved networks. So the phase plays no role. The columns remain only for the weight format.
+exactly zero in the saved networks. So the phase plays no role.
 
 ### 4.6 Raw-window CNN (32 numbers; every network)
 
@@ -298,7 +298,7 @@ k and cached.
 ## 7. Training
 
 Every network is trained by `python -m task_3.train_t2 --config <recipe config> --seed <seed> --fold all`. There is
-no validation split: each network trains on all 540 recordings for a fixed number of epochs.
+no validation split in this repo: each network trains on all 540 recordings for a fixed number of epochs.
 
 ### 7.1 Data and targets
 
