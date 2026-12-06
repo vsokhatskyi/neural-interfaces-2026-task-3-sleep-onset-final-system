@@ -15,3 +15,7 @@ cache/
 runs/
 runs_*/
 submissions/
+
+# Poster sources stay local (the fonts are under the SIL OFL); only the PDF is published
+poster/*
+!poster/poster.pdf

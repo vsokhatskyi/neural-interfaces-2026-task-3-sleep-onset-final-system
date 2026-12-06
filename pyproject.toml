@@ -3,6 +3,8 @@ name = "task-3"
 version = "0.2.0"
 description = "NeurIPS 2026 EEG/EMG Foundation Challenge, Track 3 (Muse sleep onset): training, evaluation and packaging"
 readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 authors = [
     { name = "Volodymyr Sokhatskyi", email = "vova.sokhatskyi@gmail.com" }
 ]

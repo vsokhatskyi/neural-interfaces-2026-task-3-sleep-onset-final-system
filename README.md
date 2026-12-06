@@ -298,3 +298,13 @@ Run on 2026-11-22, before the hand-over:
 | `scripts/verify.sh` on that package (CPU) | gates 1, 2, 4, 5 pass. Streaming = batch exactly (max difference 0.0 s) on the public test (5,869 windows; 34.718) and on it without its first 300 s (3,565; 28.776) and 600 s (1,813; 31.480). Its stream equals the uploaded S15's (max difference 0.0). **Official replay: 34.7180 = the uploaded S15's** |
 | `scripts/predict.py` on two public-test recordings (full stream; stream from 300 s) | equal to the platform-semantics stream of the same package (max difference 0.0) |
 | CPU smoke test: `DEVICE=cpu MAX_EPOCHS=1 MEMBERS="post_aux:12 tf_phys_emg_post_aux_ctx:12" scripts/train.sh` | trains, pools and packages end to end (rc 0; one epoch of the transformer + context + EMG network takes 13 min on a CPU) |
+
+## License
+
+The code, configs, scripts and documentation in this repository are released under the
+[Apache License 2.0](LICENSE). Copyright 2026 Volodymyr Sokhatskyi.
+
+- **Data:** the public release (NEMAR `nm000287`) is not part of this repository and is not covered by this
+  license; see its NEMAR page for its terms.
+- **Fonts:** `poster/poster.pdf` embeds subsets of the Inter and Space Grotesk fonts, which are under the
+  SIL Open Font License 1.1.
