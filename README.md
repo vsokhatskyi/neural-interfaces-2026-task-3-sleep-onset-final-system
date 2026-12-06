@@ -1,5 +1,26 @@
 # Track 3 (Muse sleep onset): S15, training and inference
 
+Our solution to Track 3 of the [Neural Interfaces 2026 competition](https://neural-interfaces26.github.io/index.html).
+On the leaderboard we are **tcs2012**. Our final entry S15 took **second place** (sealed W-bMAE 31.59).
+
+## The problem
+
+A person lies down wearing a Muse S-family EEG headband with four dry electrodes: TP9 and TP10 behind the ears,
+AF7 and AF8 on the forehead, sampled at 128 Hz. Every 5 s the model receives the newest 5-s window of raw signal
+(4 × 640 samples, µV, unfiltered). It must predict how many seconds remain until the first epoch of N2 sleep,
+the usual marker of sleep onset. Answers are clipped to [0, 600] s.
+
+- **Causal and streaming:** the model may keep state from earlier windows of the same recording. Nothing carries
+  over between recordings, and no metadata is given.
+- **Metric (W-bMAE, in seconds):** the absolute errors of a recording are averaged within four bins of the true
+  time left (under 40 s, 40–90 s, 90–300 s, 300 s and more). The bin means are combined with weights 10, 5, 3
+  and 1, so the last 40 s before onset carry 53 % of the score. Recording scores are averaged over subjects seen
+  in training and over unseen subjects, and the final score is the mean of the two.
+- **Sealed evaluation:** a hidden set of recordings. Since November 16, 2026 they are streamed without their
+  opening minutes, so the model does not know how long the person has been lying down.
+
+## This repository
+
 This repository holds the code, configs and environment that produced our final sealed entry, **S15**
 (sealed W-bMAE 31.59, uploaded on 2026-11-20). One command goes from the public data release to the upload
 ZIP. On the GPU, driver and torch build that trained S15, it reproduces the uploaded weights bit for bit.
