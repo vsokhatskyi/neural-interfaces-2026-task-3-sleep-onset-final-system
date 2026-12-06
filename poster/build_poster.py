@@ -733,7 +733,9 @@ def body() -> str:
     # ---------------- footer
     o.append(f'<footer style="{st(margin_top="auto", margin_bottom="50px", padding_top="16px", border_top=f"2px solid {GRID}", display="flex", justify_content="space-between", gap="40px", font_size="19px", line_height="1.3", color=INK2, white_space="nowrap")}">'
              '<span>Data: NEMAR nm000287 v1.0.0. No external data or pretrained weights. A retrain on other hardware is expected at 31.65 ± 0.16 s.</span>'
-             f'<span>ORCID: <a href="https://orcid.org/0009-0003-5984-6019" style="{st(color=INK2, text_decoration="none")}">'
+             f'<span>DOI: <a href="https://doi.org/10.5281/zenodo.24889629" style="{st(color=INK2, text_decoration="none")}">'
+             '10.5281/zenodo.24889629</a> · '
+             f'ORCID: <a href="https://orcid.org/0009-0003-5984-6019" style="{st(color=INK2, text_decoration="none")}">'
              'https://orcid.org/0009-0003-5984-6019</a></span></footer>')
     o.append("</div>")
     return "".join(o)
