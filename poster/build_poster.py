@@ -152,11 +152,11 @@ def mk_open(color=INK2):
 
 # ================================================================= charts
 def chart_cut_curves(w=COL, h=392) -> str:
-    """STUDY Fig. 1: macro W-bMAE by minutes cut from the start of every test night (5 folds)."""
+    """STUDY Fig. 1: macro W-bMAE by minutes cut from the start of every test recording (5 folds)."""
     xs = [0, 1, 3, 5, 7, 10, 15]
     series = [
         ("S15 pool, cut-trained", BLUE, [37.11, 36.41, 33.89, 33.37, 32.61, 33.02, 29.16], True),
-        ("S6 pool, full-stream", ORANGE, [35.97, 37.64, 41.35, 44.09, 42.29, 43.78, 46.39], True),
+        ("S6 pool, uncut streams", ORANGE, [35.97, 37.64, 41.35, 44.09, 42.29, 43.78, 46.39], True),
         ("one cut-trained network", AQUA, [38.53, 37.82, 35.25, 34.25, 33.43, 34.30, 30.45], False),
         ("constant 35 s", NEUTRAL, [61.94, 60.12, 55.21, 51.84, 50.27, 50.05, 41.53], True),
     ]
@@ -165,7 +165,7 @@ def chart_cut_curves(w=COL, h=392) -> str:
     y0, y1 = 25, 65
     X = lambda v: L + v / 15 * pw
     Y = lambda v: T + (y1 - v) / (y1 - y0) * ph
-    o = [svg_open(w, h, "Macro W-bMAE by minutes cut from the start of every test night, for four models")]
+    o = [svg_open(w, h, "Macro W-bMAE by minutes cut from the start of every test recording, for four models")]
     o.append(f'<rect x="{X(3):.1f}" y="{T}" width="{X(10) - X(3):.1f}" height="{ph}" fill="{TINT2}"></rect>')
     o.append(text((X(3) + X(10)) / 2, T - 16, "cuts averaged by tCV", 20, INK3, "middle"))
     for v in range(30, 61, 10):
@@ -174,7 +174,7 @@ def chart_cut_curves(w=COL, h=392) -> str:
     o.append(line(L, T + ph, L + pw, T + ph, AXIS, 2))
     for v in (0, 3, 5, 7, 10, 15):
         o.append(text(X(v), T + ph + 22, str(v), 20, INK3, "middle"))
-    o.append(text(L + pw / 2, h - 16, "minutes removed from the start of each test night", 21, INK2, "middle"))
+    o.append(text(L + pw / 2, h - 16, "minutes removed from the start of each test recording", 21, INK2, "middle"))
     for name, col, vals, lab in series[::-1]:
         pts = " ".join(f"{X(x):.1f},{Y(v):.1f}" for x, v in zip(xs, vals))
         o.append(f'<polyline points="{pts}" fill="none" stroke="{col}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"></polyline>')
@@ -264,7 +264,7 @@ def chart_ablation(w=930) -> str:
     G = "#group"
     rows = [
         (G, "Training regime"),
-        ("full streams, no random cuts", 13.9335, 10.6259, 17.2412, 13.0950),
+        ("uncut streams, no random cuts", 13.9335, 10.6259, 17.2412, 13.0950),
         ("− augmentation", 6.13, 4.6501, 7.5999, 4.7184),
         ("− weight averaging", 1.7776, 1.0167, 2.5384, 0.3923),
         ("− auxiliary encoder loss", 1.35, 0.6840, 2.0052, 1.0979),
@@ -644,7 +644,7 @@ def body() -> str:
     # ---------------- key numbers
     o.append(f'<div style="{st(display="grid", grid_template_columns="repeat(4, minmax(0, 1fr))", gap="40px", margin_top="42px")}">')
     o.append(tile("31.59 s", f"sealed test W-bMAE of S15, our final entry: <b {B}>joint-best</b> on the final board"))
-    o.append(tile("−13.9 s", f"from training on <b {B}>randomly cut streams</b> instead of whole nights"))
+    o.append(tile("−13.9 s", f"from training on <b {B}>randomly cut streams</b> instead of uncut ones"))
     o.append(tile("−20.3 s", f"from the <b {B}>exact expected-metric decision</b> vs the posterior median"))
     o.append(tile("−0.97 s", f"from <b {B}>pooling 24 networks</b> vs their average member"))
     o.append("</div>")
@@ -655,18 +655,18 @@ def body() -> str:
             f'<p style="{P}"><b {B}>Input:</b> every 5 s, the newest 5-s window from 4 dry electrodes (128 Hz, raw µV).</p>'
             f'<p style="{P}"><b {B}>Output:</b> seconds until the first N2 (stage-2 sleep) epoch, clipped to [0, 600]. Causal, no metadata.</p>'
             f'</div></div>'
-            f'<p style="{P}"><b {B}>Data:</b> 540 at-home nights, 203 people, one label each.</p>'
+            f'<p style="{P}"><b {B}>Data:</b> 540 home recordings, 203 people, one label each.</p>'
             f'<p style="{P}"><b {B}>Metric (W-bMAE):</b> absolute error averaged in four bins of time left, weighted '
             f'10 / 5 / 3 / 1: <b {B}>53 % of the score</b> is in the last 40 s.</p>'
             f'{chart_metric_weights()}'
-            f'<p style="{P}"><b {B}>The twist:</b> the sealed test cut the opening minutes of every night. '
-            f'Our best whole-night entry (S6) fell from 35.20 to <b {B}>52.31</b>, the level of a constant guess.</p>'
-            f'<p style="{P}"><b {B}>tCV</b>, our score: 5-fold subject-wise CV, each test night cut by 3, 5, 7 and 10 min.</p>')
+            f'<p style="{P}"><b {B}>The twist:</b> the sealed test cut the first minutes of each recording. '
+            f'Our best entry trained uncut (S6) fell from 35.20 to <b {B}>52.31</b>, the level of a constant guess.</p>'
+            f'<p style="{P}"><b {B}>tCV</b>, our score: 5-fold subject-wise CV, each test recording cut by 3, 5, 7 and 10 min.</p>')
     method = (method_diagram()
               + f'<div style="{st(display="flex", gap="34px", margin_top="4px")}">'
               f'<div style="{st(width="808px", flex="none")}">{recipe_table()}</div>'
               f'<div style="{st(min_width="0")}">'
-              + bullets([f'<b {B}>Random stream starts:</b> each epoch, every night starts at a cut drawn from 0–5 min.',
+              + bullets([f'<b {B}>Random stream starts:</b> each epoch, every recording starts at a cut drawn from 0–5 min.',
                          f'<b {B}>Augmentation:</b> left/right swap, gain, ≤ 1 µV noise, channel drop (p = 0.15).',
                          f'<b {B}>Losses:</b> 17-class CE, an auxiliary CE per encoder, a metric-weighted L1 head.',
                          f'<b {B}>Weight averaging</b> over the last 25 % of epochs.'], size=22, gap=8)
@@ -694,11 +694,11 @@ def body() -> str:
            + bullets([f'<b {B}>Regime beats architecture:</b> trained on random cuts, GRU, transformer and temporal CNN land within 0.6 s.',
                       f'<b {B}>Channel drop</b> is 3.8 of augmentation’s 6.1 s. <b {B}>Weight averaging</b> is worth 1.8 s alone, 0.4 s in a pool.'],
                      size=23, gap=6))
-    cut = (legend([(mk_line(BLUE), "S15 pool, random cuts"), (mk_line(ORANGE), "S6 pool, whole nights"),
+    cut = (legend([(mk_line(BLUE), "S15 pool, random cuts"), (mk_line(ORANGE), "S6 pool, uncut streams"),
                    (mk_line(AQUA), "one network, random cuts"), (mk_line(NEUTRAL), "constant 35 s")], size=21)
            + chart_cut_curves()
-           + f'<p style="{P}">Trained on whole nights, a model learns that <i>the first minutes are far from N2</i> '
-           f'and fails when they are cut. Over 30 recipes, whole-night CV did not predict the cut score '
+           + f'<p style="{P}">Trained on uncut streams, a model learns that <i>the first minutes are far from N2</i> '
+           f'and fails when they are cut. Over 30 recipes, CV on uncut streams did not predict the cut score '
            f'(rank correlation −0.25).</p>'
            + f'<p style="{P}">A new random cut every epoch fixed it: every recipe scores 33.8–35.0 tCV, and every '
            f'cut-trained entry scored 0.95–0.96 × tCV on the sealed test.</p>')
