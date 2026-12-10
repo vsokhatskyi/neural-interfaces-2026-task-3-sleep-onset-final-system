@@ -32,7 +32,10 @@ N2 epoch, under a metric that weighs the last 40 s before onset most.
 - **The decision rule is worth more than any network change.** Turning the predicted distribution into the
   answer that minimises the expected metric (a metric-weighted median over onset times) beats a plain median by
   about 20 s, and the same weighted median taken only at the 17 class mid-points by 1.3 s. A model judged by its
-  posterior's median would look worse than a constant (section 8.1).
+  posterior's median would look worse than a constant (section 8.1). The same network trained as a plain
+  regression is worse than a constant too (80 s with MSE, 68 s with MAE, against 52 s); trained on the
+  metric's weighted L1 it scores 36.2 s, 1.9 s behind the class head with the exact decision, about 1.6 s
+  of it because the 17-class losses also train the shared layers.
 - **Pooling.** The final 24-network pool is 0.97 s better than its average network. Mixing recipes beats more
   seeds of one recipe, and returns shrink fast: cut-stream CV = 33.17 + 0.18 / seeds for four recipes
   (section 8.1).
@@ -767,6 +770,36 @@ Decode-only on the fold models of the final four recipes, ten seeds each:
   pool gains 0.90 s over its average network, the class head's 1.07 s. So most of the 20 s comes from aiming at
   the right target, which a metric-trained regression also does; the class head with the exact decision adds
   0.24 s per network and 0.40 s in the pool, 0.17 s of it through pooling.
+- **Trained as a regression alone (added after the study).** The `pa` recipe of the final entry, with no 17-class
+  head and no auxiliary class loss on the encoders: the network's only output is the regression (0–600 s), trained
+  with one of three losses. Everything else is `pa`'s (inputs, encoders, GRU, augmentation, cuts of 0–5 min,
+  epochs, weight averaging). Same folds, cuts and seeds as `pa`; tCV of the average network over seeds 0–2
+  (seed sd 0.04–0.97):
+
+| `pa` network | tCV | vs class head + decision [95 % CI] | folds better | pool of three |
+|---|---|---|---|---|
+| class head + exact decision (as served) | 34.31 | | | 33.84 |
+| its regression head, trained next to the class head (metric-weighted L1) | 34.56 | +0.25 [−0.10, 0.58] | 1/5 | 34.13 |
+| regression alone, metric-weighted L1 | 36.20 | +1.89 [1.08, 2.67] | 0/5 | 35.68 |
+| regression alone, MAE (windows weighted equally) | 67.95 | +33.6 [28.5, 39.2] | 0/5 | 67.06 |
+| regression alone, MSE (windows weighted equally) | 79.92 | +45.6 [40.3, 51.1] | 0/5 | 79.31 |
+| constant 35 s | 51.85 | +17.5 [16.0, 19.0] | 0/5 | |
+
+  - **Plain MSE and MAE are worse than a constant 35 s.** They aim at the mean and the median of the remaining
+    time, which the metric does not reward: in bins 0–2 the MSE pool predicts 62–76 s too late and the MAE pool
+    41–73 s (MAE per bin 62 / 76 / 118 / 128 s and 42 / 67 / 128 / 127 s, against 13 / 31 / 81 / 250 s for the
+    class head). They win far from N2, where the metric weighs a window least, and lose near it, where it weighs
+    a window most.
+  - **The metric's own loss closes most of the gap, not all of it.** Trained alone it is 1.9 s behind the class
+    head with the decision, and 1.64 s [1.00, 2.29] behind the same loss on the same layers trained next to the
+    class heads (0/5 folds; per seed +1.65 / +1.75 / +1.53; 1.55 s [0.91, 2.22] in pools of three). It is worse
+    in every target bin (pooled MAE 13.5 / 34.2 / 80.5 / 267 s against 13.1 / 33.4 / 78.1 / 243 s). The two
+    differ only in the class losses, so the 17-class training is worth about 1.6 s to the regression through the
+    shared layers, close to what removing the encoders' auxiliary class loss costs the class head (1.3 s,
+    section 6.1).
+  - So of the ≈ 46 s between plain MSE and the served network, the loss's target (MSE → metric-weighted L1)
+    accounts for about 44 s, the class losses as a training signal for 1.6 s, and the class head with the exact
+    decision for 0.25 s per network (0.29 s in a pool of three).
 
 ![Pool tCV by number of networks](figures/fig4_count_curve.png)
 
