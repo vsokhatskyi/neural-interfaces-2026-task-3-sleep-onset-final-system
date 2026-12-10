@@ -33,9 +33,9 @@ N2 epoch, under a metric that weighs the last 40 s before onset most.
   answer that minimises the expected metric (a metric-weighted median over onset times) beats a plain median by
   about 20 s, and the same weighted median taken only at the 17 class mid-points by 1.3 s. A model judged by its
   posterior's median would look worse than a constant (section 8.1). The same network trained as a plain
-  regression is worse than a constant too (80 s with MSE, 68 s with MAE, against 52 s); trained on the
-  metric's weighted L1 it scores 36.2 s, 1.9 s behind the class head with the exact decision, about 1.6 s
-  of it because the 17-class losses also train the shared layers.
+  regression is worse than a constant too (80 s with MSE, 68 s with MAE, against 52 s; 77 s and 67 s with twice
+  the epochs); trained on the metric's weighted L1 it scores 36.2 s, 1.9 s behind the class head with the exact
+  decision, about 1.6 s of it because the 17-class losses also train the shared layers.
 - **Pooling.** The final 24-network pool is 0.97 s better than its average network. Mixing recipes beats more
   seeds of one recipe, and returns shrink fast: cut-stream CV = 33.17 + 0.18 / seeds for four recipes
   (section 8.1).
@@ -800,6 +800,25 @@ Decode-only on the fold models of the final four recipes, ten seeds each:
   - So of the ≈ 46 s between plain MSE and the served network, the loss's target (MSE → metric-weighted L1)
     accounts for about 44 s, the class losses as a training signal for 1.6 s, and the class head with the exact
     decision for 0.25 s per network (0.29 s in a pool of three).
+  - **Not a matter of epochs.** The regressions above trained `pa`'s epochs (44–51 per fold), which were set where
+    the class head stopped improving. Seed 0 of each loss at 2/3, 1 and 2 times those epochs (tCV; 2× against 1×
+    with its 95 % CI and the folds better), and the ceiling: what the loss's target scores when it is read off the
+    class head's own predicted distribution (seed 0; the mean for MSE, the median for MAE, the metric-weighted
+    median of the class mid-points for the weighted L1), so what a regression that learned as much as the class
+    head would score at any number of epochs:
+
+| loss of the regression alone | 2/3 of the epochs | as `pa` | 2× | 2× against 1× | ceiling |
+|---|---|---|---|---|---|
+| MSE (windows weighted equally) | 79.09 | 78.81 | 76.77 | −2.04 [−3.93, −0.10], 2/5 | 66.02 |
+| MAE (windows weighted equally) | 69.02 | 68.08 | 67.16 | −0.92 [−2.58, 0.90], 3/5 | 54.97 |
+| metric-weighted L1 | 36.26 | 36.17 | 37.31 | +1.14 [0.50, 1.81], 0/5 | 36.11 |
+
+  - MSE and MAE gain a little from twice the epochs (their training losses were still falling), near N2 (bins 0–1)
+    while the far bin gets worse, and stay 11–12 s above their ceilings; the ceilings themselves are worse than
+    the constant (51.85), so no number of epochs brings them below it. MSE's −2.0 s is one seed against a seed sd
+    of 0.97. The metric-weighted L1 is already at its ceiling (+0.06) and overfits with twice the epochs (+1.1 s,
+    0/5 folds, while its training loss falls from 35.1 to 31.4). The comparison above stands at each loss's best
+    epoch count.
 
 ![Pool tCV by number of networks](figures/fig4_count_curve.png)
 
